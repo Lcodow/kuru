@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   agentRules: false,
   poweredByHeader: false,
   compress: true,
+  async redirects() {
+    return [{ source: '/app/:path*', destination: 'https://app.kuru-bot.ir/app/:path*', permanent: false }]
+  },
   async headers() {
     const year = 'public, max-age=31536000, immutable'
     return [
