@@ -1,0 +1,87 @@
+/* Section 2 — AppuBot "Message bots like teammates": short wide card, giant character cut by the card's bottom edge. */
+.s-message { padding-top: clamp(96px, 11vw, 150px); }
+.s-message .msg-card {
+  position: relative; background: var(--card); border-radius: var(--r-xl);
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  min-height: 310px; padding: 48px;
+  /* the figure may rise above the card, but is cut at the bottom like AppuBot's robot */
+  clip-path: inset(-400px 0 0 0 round 0 0 var(--r-xl) var(--r-xl));
+}
+.s-message .msg-copy { max-width: 540px; position: relative; z-index: 1; }
+.s-message .msg-h { font-size: var(--t-h2); line-height: 1.35; font-weight: 600; margin: 0 0 16px; text-align: start; }
+.s-message .msg-p { color: var(--muted); font-size: 14px; line-height: 1.85; margin: 0; text-align: start; }
+.s-message .msg-fig-wrap { position: relative; align-self: stretch; }
+.s-message .msg-fig {
+  position: absolute; inset-inline-end: -16px; top: -170px; width: 560px;
+  background: none; border: 0; padding: 0; cursor: pointer; display: block;
+  -webkit-tap-highlight-color: transparent;
+}
+.s-message .msg-fig:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 24px; }
+.s-message .msg-fig img { display: block; width: 100%; height: auto; filter: drop-shadow(var(--halo-drop)); will-change: transform; }
+.s-message .msg-bubble {
+  position: absolute; top: 18%; inset-inline-end: 80%; z-index: 2;
+  background:var(--inv); color:var(--inv-fg); font-weight: 700; font-size: 15px;
+  padding: 8px 16px; border-radius: var(--pill); white-space: nowrap;
+  opacity: 0; visibility: hidden; pointer-events: none;
+}
+.s-message .msg-bubble::after {
+  content: ''; position: absolute; bottom: -6px; inset-inline-start: 18px;
+  width: 14px; height: 14px; background:var(--inv); transform: rotate(45deg); border-radius: 2px;
+}
+@media (max-width: 1024px) {
+  .s-message .msg-fig { width: 460px; top: -130px; }
+}
+@media (max-width: 768px) {
+  .s-message { padding-top: 120px; }
+  .s-message .msg-card { grid-template-columns: 1fr; padding: 0 24px 32px; min-height: 0; }
+  .s-message .msg-fig-wrap { order: -1; height: 170px; }
+  .s-message .msg-fig { inset-inline: 0; margin-inline: auto; top: -110px; width: 300px; }
+  .s-message .msg-h { font-size: 26px; }
+  .s-message .msg-p { font-size: 14px; }
+  .s-message .msg-bubble { inset-inline-end: 72%; font-size: 13px; }
+}
+
+/* the visit's agent (html[data-agent] → --agent-figure), a white / black frame and a glow in its colour */
+.s-message .msg-card{background:#fff;border:1px solid var(--line)}
+[data-theme="dark"] .s-message .msg-card{background:#000;border-color:#1d1e22}
+.s-message .msg-card::after{content:"";position:absolute;inset-inline-end:0;top:0;bottom:0;width:60%;border-radius:0 0 var(--r-xl) var(--r-xl);background:radial-gradient(60% 70% at 50% 85%,var(--glow),transparent 70%);z-index:-1;pointer-events:none}
+.s-message .msg-art{display:block;width:100%;aspect-ratio:1;background:var(--agent-figure,var(--fallback-figure)) center/contain no-repeat;filter:drop-shadow(var(--halo-drop));will-change:transform}
+
+/* layers, back to front: card → glow in the agent's colour → KURU → fade into the card → stitched seam */
+.s-message .msg-card{position:relative;isolation:isolate}
+.s-message .msg-card::after{content:none}
+.s-message .msg-glow{position:absolute;z-index:0;inset-inline-end:4%;bottom:-10%;width:48%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);filter:blur(6px);pointer-events:none}
+.s-message .msg-fig-wrap{position:relative;z-index:1}
+.s-message .msg-fade{position:absolute;z-index:2;inset-inline:0;bottom:0;height:42%;border-radius:0 0 var(--r-xl) var(--r-xl);background:linear-gradient(to top,#fff 8%,rgb(255 255 255 / 0));pointer-events:none}
+[data-theme="dark"] .s-message .msg-fade{background:linear-gradient(to top,#000 8%,rgb(0 0 0 / 0))}
+.s-message .msg-copy{z-index:3}
+.s-message .msg-stitch{position:absolute;z-index:4;inset:9px;border:1.5px dashed var(--stitch);border-radius:calc(var(--r-xl) - 9px);pointer-events:none}
+/* edge: an outline (painted above the fade); the clip leaves room for it and for the fade's -5px start */
+.s-message .msg-card{border:0;outline:1px solid var(--line);outline-offset:0;clip-path:inset(-400px -2px -6px -2px round 0 0 var(--r-xl) var(--r-xl))}
+[data-theme="dark"] .s-message .msg-card{outline-color:#1d1e22}
+.s-message .msg-fade{bottom:-5px;height:calc(42% + 5px)}
+/* the seam in two halves: the top half runs behind KURU (never across the face), the bottom half sits over the fade */
+.s-message .msg-stitch{border:0}
+.s-message .msg-stitch.is-top{z-index:0;inset:9px 9px 50% 9px;border:1.5px dashed var(--stitch);border-bottom:0;border-radius:calc(var(--r-xl) - 9px) calc(var(--r-xl) - 9px) 0 0}
+.s-message .msg-stitch.is-bottom{z-index:4;inset:50% 9px 9px 9px;border:1.5px dashed var(--stitch);border-top:0;border-radius:0 0 calc(var(--r-xl) - 9px) calc(var(--r-xl) - 9px)}
+/* clip exactly at the card; the edge is its own top layer so the fade never hides it */
+.s-message .msg-card{outline:0;clip-path:inset(-400px 0 0 0 round 0 0 var(--r-xl) var(--r-xl))}
+.s-message .msg-fade{bottom:0;height:42%}
+.s-message .msg-edge{position:absolute;inset:0;z-index:5;border:1px solid var(--line);border-radius:var(--r-xl);pointer-events:none}
+[data-theme="dark"] .s-message .msg-edge{border-color:#1d1e22}
+/* edge, like the seam: top half behind KURU (card's own inset line), bottom half above the fade */
+.s-message .msg-card{box-shadow:inset 0 0 0 1px var(--line)}
+[data-theme="dark"] .s-message .msg-card{box-shadow:inset 0 0 0 1px #1d1e22}
+.s-message .msg-edge{inset:50% 0 0 0;border-top:0;border-radius:0 0 var(--r-xl) var(--r-xl)}
+/* one continuous seam and edge on top; both fade out (gradient mask) where KURU crosses them */
+.s-message .msg-stitch.is-top{display:none}
+.s-message .msg-stitch.is-bottom,.s-message .msg-edge{
+  -webkit-mask-image:radial-gradient(ellipse 26% 62% at 32% 0%,transparent 55%,#000 100%);
+          mask-image:radial-gradient(ellipse 26% 62% at 32% 0%,transparent 55%,#000 100%)}
+.s-message .msg-stitch.is-bottom{inset:9px;border:1.5px dashed var(--stitch);border-radius:calc(var(--r-xl) - 9px)}
+.s-message .msg-edge{inset:0;border:1px solid var(--line);border-radius:var(--r-xl)}
+[data-theme="dark"] .s-message .msg-edge{border-color:#1d1e22}
+.s-message .msg-card,[data-theme="dark"] .s-message .msg-card{box-shadow:none}
+@media (max-width:768px){
+  .s-message .msg-stitch.is-bottom,.s-message .msg-edge{-webkit-mask-image:radial-gradient(ellipse 40% 45% at 50% 0%,transparent 55%,#000 100%);mask-image:radial-gradient(ellipse 40% 45% at 50% 0%,transparent 55%,#000 100%)}
+}

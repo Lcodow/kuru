@@ -48,3 +48,16 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# KURU: local content database (rebuild with `pnpm seed`) and its backups
+/kuru.db
+/kuru.db-*
+/kuru.db.bak-*
+*.db-journal
+
+# tooling output
+/graphify-out/
+/.claude/settings.local.json
+
+# design tooling output
+/.impeccable/

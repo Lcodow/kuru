@@ -67,8 +67,16 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    pages: Page;
+    bots: Bot;
+    plans: Plan;
+    faqs: Faq;
+    guides: Guide;
+    integrations: Integration;
+    'ai-providers': AiProvider;
     media: Media;
+    messages: Message;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,19 +84,37 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
+    bots: BotsSelect<false> | BotsSelect<true>;
+    plans: PlansSelect<false> | PlansSelect<true>;
+    faqs: FaqsSelect<false> | FaqsSelect<true>;
+    guides: GuidesSelect<false> | GuidesSelect<true>;
+    integrations: IntegrationsSelect<false> | IntegrationsSelect<true>;
+    'ai-providers': AiProvidersSelect<false> | AiProvidersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    messages: MessagesSelect<false> | MessagesSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: string;
+    defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    header: Header;
+    footer: Footer;
+    settings: Setting;
+    labels: Label;
+  };
+  globalsSelect: {
+    header: HeaderSelect<false> | HeaderSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
+    settings: SettingsSelect<false> | SettingsSelect<true>;
+    labels: LabelsSelect<false> | LabelsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -119,10 +145,1284 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  slug: string;
+  description?: string | null;
+  /**
+   * روشن باشد، به‌جای بخش‌ها صفحه‌ی «به‌زودی» نمایش داده می‌شود. بخش‌ها دست نمی‌خورند و با خاموش کردن برمی‌گردند.
+   */
+  comingSoon?: {
+    enabled?: boolean | null;
+    eyebrow?: string | null;
+    title?: string | null;
+    text?: string | null;
+    primary?: {
+      label?: string | null;
+      href?: string | null;
+    };
+    secondary?: {
+      label?: string | null;
+      href?: string | null;
+    };
+    note?: string | null;
+  };
+  layout?:
+    | (
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            before?: string | null;
+            brand?: string | null;
+            text?: string | null;
+            /**
+             * روی گوشی به‌جای «متن» می‌آید. بخش داخل **…** پررنگ و سفید، بقیه خاکستری.
+             */
+            mobileText?: string | null;
+            primary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            note?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hero';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            heading?: string | null;
+            text?: string | null;
+            figure?: (number | null) | Media;
+            figureAlt?: string | null;
+            bubble?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'message';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            heading: string;
+            mobileHeading?: string | null;
+            /**
+             * بخش داخل **…** پررنگ می‌شود.
+             */
+            mobileText?: string | null;
+            columns?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'aiAccount';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            heading?: string | null;
+            intro?: string | null;
+            mobileHeading?: string | null;
+            /**
+             * بخش داخل **…** پررنگ می‌شود.
+             */
+            mobileIntro?: string | null;
+            cards?:
+              | {
+                  label?: string | null;
+                  title: string;
+                  text?: string | null;
+                  /**
+                   * روی گوشی به‌جای تیتر نمایش داده می‌شود؛ یک خط.
+                   */
+                  mobileTitle?: string | null;
+                  /**
+                   * روی گوشی به‌جای «متن». بخش داخل **…** پررنگ.
+                   */
+                  mobileText?: string | null;
+                  bullets?: string | null;
+                  tagline?: string | null;
+                  /**
+                   * برای ردیف‌های متعادل، در هر ردیف یک «پهن» و یک «باریک» بگذار (۷ + ۵).
+                   */
+                  size?: ('wide' | 'narrow' | 'normal' | 'tall') | null;
+                  visual: 'team' | 'computer' | 'recall' | 'schedule' | 'vault' | 'org' | 'teach' | 'meet' | 'call';
+                  /**
+                   * تیم: «نام|پیام» در هر خط. کامپیوتر: متن کارت. حافظه: «متن|برچسب» در هر خط. زمان‌بندی: «عنوان|وضعیت». گاوصندوق: کارت | عنوان درخواست | سایت | اجازه | رد | دارنده‌ی کارت | انقضا. جلسه: عنوان، بعد «نام|جمله» در هر خط. سازمان: تحویل | برچسب‌ها.
+                   */
+                  lines?: string | null;
+                  people?: string | null;
+                  images?: (number | Media)[] | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'manyBots';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            heading?: string | null;
+            text?: string | null;
+            ctaPrefix?: string | null;
+            ctaHref?: string | null;
+            listTitle?: string | null;
+            placeholder?: string | null;
+            computerLabel?: string | null;
+            approveLabel?: string | null;
+            editLabel?: string | null;
+            editMessage?: string | null;
+            editReply?: string | null;
+            reply?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'jobs';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            voiceAvatar?: (number | null) | Media;
+            voiceLabel?: string | null;
+            listeningText?: string | null;
+            appsHeading?: string | null;
+            mAppsHeading?: string | null;
+            mAppsText?: string | null;
+            /**
+             * نام اپ داخل {آکولاد} با آیکونش نشان داده می‌شود؛ مثل {Gmail}.
+             */
+            voiceLines?:
+              | {
+                  text: string;
+                  who?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            voiceBrands?:
+              | {
+                  name: string;
+                  logo: string;
+                  id?: string | null;
+                }[]
+              | null;
+            heading?: string | null;
+            subheading?: string | null;
+            tabPersonal?: string | null;
+            tabTeam?: string | null;
+            tabEnterprise?: string | null;
+            unit?: string | null;
+            /**
+             * تب‌های انتخاب‌شده به‌جای کارت‌های قیمت، این پیام را نشان می‌دهند. پلن‌ها حذف نمی‌شوند.
+             */
+            soon?: {
+              tabs?: ('team' | 'enterprise')[] | null;
+              eyebrow?: string | null;
+              title?: string | null;
+              text?: string | null;
+              label?: string | null;
+              href?: string | null;
+            };
+            bar?: {
+              figure?: (number | null) | Media;
+              text?: string | null;
+              muted?: string | null;
+              label?: string | null;
+              href?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'pricing';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            heading?: string | null;
+            text?: string | null;
+            version?: string | null;
+            buttonLabel?: string | null;
+            othersLabel?: string | null;
+            othersNote?: string | null;
+            modalTitle?: string | null;
+            soonLabel?: string | null;
+            platforms?:
+              | {
+                  os: 'mac' | 'windows' | 'linux' | 'ios' | 'android';
+                  name: string;
+                  note?: string | null;
+                  variants?:
+                    | {
+                        label: string;
+                        note?: string | null;
+                        href?: string | null;
+                        arch?: ('any' | 'arm' | 'x64') | null;
+                        soon?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'download';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            heading?: string | null;
+            text?: string | null;
+            limit?: number | null;
+            more?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            prevLabel?: string | null;
+            nextLabel?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'guides';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            heading?: string | null;
+            intro?: string | null;
+            figure?: (number | null) | Media;
+            contactLabel?: string | null;
+            contactHref?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faq';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            eyebrow?: string | null;
+            heading: string;
+            text?: string | null;
+            primary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            people?:
+              | {
+                  name: string;
+                  photo: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            pods?:
+              | {
+                  name: string;
+                  person?: string | null;
+                  agent?: string | null;
+                  status?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            handoffs?:
+              | {
+                  from: string;
+                  to: string;
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'orgPulse';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            allLabel?: string | null;
+            featuredLabel?: string | null;
+            readLabel?: string | null;
+            teamLabel?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'guideIndex';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            eyebrow?: string | null;
+            before: string;
+            after?: string | null;
+            text?: string | null;
+            primary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            note?: string | null;
+            visual?: ('none' | 'app' | 'crew' | 'image' | 'brief') | null;
+            brief?: {
+              title?: string | null;
+              greeting?: string | null;
+              items?:
+                | {
+                    status?: ('done' | 'wait' | 'next') | null;
+                    text: string;
+                    time?: string | null;
+                    tool?: (number | null) | Media;
+                    id?: string | null;
+                  }[]
+                | null;
+              approve?: string | null;
+              review?: string | null;
+            };
+            image?: (number | null) | Media;
+            updated?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'pageHero';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            items?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  icon?: (number | null) | Media;
+                  character?:
+                    | (
+                        | '01-artist'
+                        | '02-engineer'
+                        | '03-musician'
+                        | '04-lawyer'
+                        | '05-chef'
+                        | '06-gardener'
+                        | '07-programmer'
+                        | '09-photographer'
+                        | '10-astronomer'
+                        | '11-teacher'
+                        | '12-writer'
+                        | '13-fitness-coach'
+                        | '14-gamer'
+                        | '15-explorer'
+                      )
+                    | null;
+                  tag?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'featureGrid';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            items?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'steps';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            toc?: boolean | null;
+            summaryTitle?: string | null;
+            summary?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            docs?:
+              | {
+                  label: string;
+                  href: string;
+                  id?: string | null;
+                }[]
+              | null;
+            help?: {
+              title?: string | null;
+              text?: string | null;
+              link?: {
+                label?: string | null;
+                href?: string | null;
+              };
+            };
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'prose';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            channels?:
+              | {
+                  icon?: ('support' | 'sales' | 'legal' | 'mail' | 'phone' | 'chat') | null;
+                  label: string;
+                  value: string;
+                  href?: string | null;
+                  note?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            hours?: string | null;
+            topics?: string | null;
+            submitLabel?: string | null;
+            success?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contact';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            personas?:
+              | {
+                  label: string;
+                  who?: string | null;
+                  tint?: string | null;
+                  avatar?: (number | null) | Media;
+                  items?:
+                    | {
+                        ask: string;
+                        result: string;
+                        tool?: (number | null) | Media;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'useCases';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            heading?: string | null;
+            text?: string | null;
+            primary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ctaBand';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            eyebrow?: string | null;
+            before: string;
+            after?: string | null;
+            text?: string | null;
+            primary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            asSection?: boolean | null;
+            pickLabel?: string | null;
+            scenarios?:
+              | {
+                  chip: string;
+                  reply?: string | null;
+                  url?: string | null;
+                  steps: string;
+                  approval?: string | null;
+                  vault?: boolean | null;
+                  resultTitle: string;
+                  resultLines?: string | null;
+                  memory?: string | null;
+                  schedule?: string | null;
+                  tool?: (number | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'assistantRun';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            areas?:
+              | {
+                  title: string;
+                  character?:
+                    | (
+                        | '01-artist'
+                        | '02-engineer'
+                        | '03-musician'
+                        | '04-lawyer'
+                        | '05-chef'
+                        | '06-gardener'
+                        | '07-programmer'
+                        | '09-photographer'
+                        | '10-astronomer'
+                        | '11-teacher'
+                        | '12-writer'
+                        | '13-fitness-coach'
+                        | '14-gamer'
+                        | '15-explorer'
+                      )
+                    | null;
+                  tint?: string | null;
+                  ask: string;
+                  results: string;
+                  before?: string | null;
+                  yourPart?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            mHeading?: string | null;
+            mText?: string | null;
+            beforeLabel?: string | null;
+            afterLabel?: string | null;
+            yourLabel?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'lifeAreas';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            items?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  visual: 'computer' | 'memory' | 'schedule' | 'vault' | 'telegram' | 'models';
+                  lines?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'powers';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            eyebrow?: string | null;
+            heading: string;
+            text?: string | null;
+            primary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            note?: string | null;
+            clock?: string | null;
+            date?: string | null;
+            notes?:
+              | {
+                  text: string;
+                  time?: string | null;
+                  ask?: string | null;
+                  done?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            floats?:
+              | {
+                  title: string;
+                  text: string;
+                  tool?: (number | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'personalHero';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            youPhoto?: (number | null) | Media;
+            items?:
+              | {
+                  time: string;
+                  who?: ('kuru' | 'you') | null;
+                  night?: boolean | null;
+                  title: string;
+                  text?: string | null;
+                  tool?: (number | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'dayline';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            flows?:
+              | {
+                  trigger: string;
+                  hops?:
+                    | {
+                        name: string;
+                        character?:
+                          | (
+                              | '01-artist'
+                              | '02-engineer'
+                              | '03-musician'
+                              | '04-lawyer'
+                              | '05-chef'
+                              | '06-gardener'
+                              | '07-programmer'
+                              | '09-photographer'
+                              | '10-astronomer'
+                              | '11-teacher'
+                              | '12-writer'
+                              | '13-fitness-coach'
+                              | '14-gamer'
+                              | '15-explorer'
+                            )
+                          | null;
+                        avatar?: (number | null) | Media;
+                        tint?: string | null;
+                        action: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  report?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'relay';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            beforeLabel?: string | null;
+            afterLabel?: string | null;
+            rows?:
+              | {
+                  task: string;
+                  before: string;
+                  after: string;
+                  agent?: string | null;
+                  avatar?: (number | null) | Media;
+                  tint?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'beforeAfter';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            url?: string | null;
+            tabs?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  visual: 'computer' | 'memory' | 'schedule' | 'vault' | 'telegram' | 'models';
+                  lines?: string | null;
+                  status?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            watchLabel?: string | null;
+            controlLabel?: string | null;
+            controlNote?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'controlRoom';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            from?: string | null;
+            price: string;
+            unit?: string | null;
+            yearlyNote?: string | null;
+            items?: string | null;
+            primary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'planBand';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            eyebrow?: string | null;
+            heading: string;
+            text?: string | null;
+            primary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            youLabel?: string | null;
+            types?:
+              | {
+                  label: string;
+                  line?: string | null;
+                  seats?:
+                    | {
+                        role: string;
+                        human?: boolean | null;
+                        character?:
+                          | (
+                              | '01-artist'
+                              | '02-engineer'
+                              | '03-musician'
+                              | '04-lawyer'
+                              | '05-chef'
+                              | '06-gardener'
+                              | '07-programmer'
+                              | '09-photographer'
+                              | '10-astronomer'
+                              | '11-teacher'
+                              | '12-writer'
+                              | '13-fitness-coach'
+                              | '14-gamer'
+                              | '15-explorer'
+                            )
+                          | null;
+                        tint?: string | null;
+                        duty?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'teamBuilder';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            facts?: string | null;
+            poolLabel?: string | null;
+            members?:
+              | {
+                  name: string;
+                  avatar?: (number | null) | Media;
+                  tint?: string | null;
+                  used?: number | null;
+                  cap?: number | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'teamPool';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            orgName?: string | null;
+            people?:
+              | {
+                  name: string;
+                  photo: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            tabs?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  kind: 'work' | 'usage' | 'members' | 'models' | 'security' | 'audit';
+                  rows?: string | null;
+                  extra?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'adminConsole';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            asSection?: boolean | null;
+            eyebrow?: string | null;
+            heading: string;
+            text?: string | null;
+            primary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            beforeLabel?: string | null;
+            afterLabel?: string | null;
+            members?: string | null;
+            people?:
+              | {
+                  name: string;
+                  photo: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            billLabel?: string | null;
+            orgTitle?: string | null;
+            orgLines?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'orgHero';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            seats?: number | null;
+            /**
+             * به ترتیب؛ صندلی‌های تازه هم از همین فهرست اسم می‌گیرند.
+             */
+            roster?: string | null;
+            addNote?: string | null;
+            removeNote?: string | null;
+            facts?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'seatPlanner';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            items?:
+              | {
+                  q: string;
+                  a: string;
+                  tag?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'securityQa';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            people?:
+              | {
+                  name: string;
+                  photo: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            layout?: ('tree' | 'rings' | 'layers' | 'units') | null;
+            treeTitle?: string | null;
+            levels?:
+              | {
+                  role: string;
+                  note?: string | null;
+                  nodes?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            flowTitle?: string | null;
+            steps?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'orgFlow';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            statement: string;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'aboutStory';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            members?:
+              | {
+                  name: string;
+                  role?: string | null;
+                  photo?: (number | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'teamGrid';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            anchor?: string | null;
+            heading?: string | null;
+            text?: string | null;
+            cardTitle?: string | null;
+            facts?:
+              | {
+                  label: string;
+                  value: string;
+                  id?: string | null;
+                }[]
+              | null;
+            points?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            source?: string | null;
+            sourceLink?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'companyFacts';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            heading: string;
+            text?: string | null;
+            micLabel?: string | null;
+            listening?: string | null;
+            orTap?: string | null;
+            /**
+             * کلمه‌های کلیدی کمک می‌کنند حرف کاربر به درخواست درست برسد.
+             */
+            prompts?:
+              | {
+                  ask: string;
+                  keywords?: string | null;
+                  agent: string;
+                  replies: string;
+                  id?: string | null;
+                }[]
+              | null;
+            fallback?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mobileAsk';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            heading: string;
+            text?: string | null;
+            agent: string;
+            title: string;
+            body: string;
+            approve?: string | null;
+            later?: string | null;
+            done: string;
+            replay?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mobileApprove';
+          }
+        | {
+            device?: ('all' | 'desktop' | 'mobile') | null;
+            heading: string;
+            text?: string | null;
+            places?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            cta?: string | null;
+            sheetTitle?: string | null;
+            store?: string | null;
+            storeHref?: string | null;
+            install?: string | null;
+            iosHint?: string | null;
+            share?: string | null;
+            shareText?: string | null;
+            copied?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mobileInstall';
+          }
+      )[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bots".
+ */
+export interface Bot {
+  id: number;
+  name: string;
+  role?: string | null;
+  order?: number | null;
+  avatar: number | Media;
+  figure?: (number | null) | Media;
+  tint?: string | null;
+  status?: string | null;
+  inHero?: boolean | null;
+  inJobs?: boolean | null;
+  jobTitle?: string | null;
+  jobText?: string | null;
+  script?:
+    | {
+        kind: 'day' | 'me' | 'bot' | 'card' | 'computer' | 'done';
+        text?: string | null;
+        via?: string | null;
+        cardLabel?: string | null;
+        cardTitle?: string | null;
+        cardLines?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "plans".
+ */
+export interface Plan {
+  id: number;
+  name: string;
+  audience: 'personal' | 'team' | 'enterprise';
+  order?: number | null;
+  /**
+   * خالی بگذار تا «متن به‌جای قیمت» نمایش داده شود.
+   */
+  price?: number | null;
+  priceNote?: string | null;
+  billing?: string | null;
+  cta: string;
+  ctaHref?: string | null;
+  includesLabel?: string | null;
+  features?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: number;
+  question: string;
+  answer: string;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guides".
+ */
+export interface Guide {
+  id: number;
+  title: string;
+  slug: string;
+  audience?: string | null;
+  color?: string | null;
+  closeup?: (number | null) | Media;
+  figure?: (number | null) | Media;
+  summary?: string | null;
+  day?:
+    | {
+        time?: string | null;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "integrations".
+ */
+export interface Integration {
+  id: number;
+  name: string;
+  category?: string | null;
+  logo: number | Media;
+  inStrip?: boolean | null;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-providers".
+ */
+export interface AiProvider {
+  id: number;
+  name: string;
+  logo?: (number | null) | Media;
+  mono?: boolean | null;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages".
+ */
+export interface Message {
+  id: number;
+  name: string;
+  email: string;
+  company?: string | null;
+  topic?: string | null;
+  message: string;
+  page?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
-  id: string;
+  id: number;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -145,29 +1445,10 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: string;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: string;
+  id: number;
   key: string;
   data:
     | {
@@ -184,20 +1465,52 @@ export interface PayloadKv {
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string;
+  id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: string | User;
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'bots';
+        value: number | Bot;
+      } | null)
+    | ({
+        relationTo: 'plans';
+        value: number | Plan;
+      } | null)
+    | ({
+        relationTo: 'faqs';
+        value: number | Faq;
+      } | null)
+    | ({
+        relationTo: 'guides';
+        value: number | Guide;
+      } | null)
+    | ({
+        relationTo: 'integrations';
+        value: number | Integration;
+      } | null)
+    | ({
+        relationTo: 'ai-providers';
+        value: number | AiProvider;
       } | null)
     | ({
         relationTo: 'media';
-        value: string | Media;
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'messages';
+        value: number | Message;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   updatedAt: string;
   createdAt: string;
@@ -207,10 +1520,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string;
+  id: number;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   key?: string | null;
   value?:
@@ -230,11 +1543,1221 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string;
+  id: number;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  description?: T;
+  comingSoon?:
+    | T
+    | {
+        enabled?: T;
+        eyebrow?: T;
+        title?: T;
+        text?: T;
+        primary?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        secondary?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        note?: T;
+      };
+  layout?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              device?: T;
+              before?: T;
+              brand?: T;
+              text?: T;
+              mobileText?: T;
+              primary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              note?: T;
+              id?: T;
+              blockName?: T;
+            };
+        message?:
+          | T
+          | {
+              device?: T;
+              heading?: T;
+              text?: T;
+              figure?: T;
+              figureAlt?: T;
+              bubble?: T;
+              id?: T;
+              blockName?: T;
+            };
+        aiAccount?:
+          | T
+          | {
+              device?: T;
+              heading?: T;
+              mobileHeading?: T;
+              mobileText?: T;
+              columns?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        manyBots?:
+          | T
+          | {
+              device?: T;
+              heading?: T;
+              intro?: T;
+              mobileHeading?: T;
+              mobileIntro?: T;
+              cards?:
+                | T
+                | {
+                    label?: T;
+                    title?: T;
+                    text?: T;
+                    mobileTitle?: T;
+                    mobileText?: T;
+                    bullets?: T;
+                    tagline?: T;
+                    size?: T;
+                    visual?: T;
+                    lines?: T;
+                    people?: T;
+                    images?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        jobs?:
+          | T
+          | {
+              device?: T;
+              heading?: T;
+              text?: T;
+              ctaPrefix?: T;
+              ctaHref?: T;
+              listTitle?: T;
+              placeholder?: T;
+              computerLabel?: T;
+              approveLabel?: T;
+              editLabel?: T;
+              editMessage?: T;
+              editReply?: T;
+              reply?: T;
+              id?: T;
+              blockName?: T;
+            };
+        pricing?:
+          | T
+          | {
+              device?: T;
+              voiceAvatar?: T;
+              voiceLabel?: T;
+              listeningText?: T;
+              appsHeading?: T;
+              mAppsHeading?: T;
+              mAppsText?: T;
+              voiceLines?:
+                | T
+                | {
+                    text?: T;
+                    who?: T;
+                    id?: T;
+                  };
+              voiceBrands?:
+                | T
+                | {
+                    name?: T;
+                    logo?: T;
+                    id?: T;
+                  };
+              heading?: T;
+              subheading?: T;
+              tabPersonal?: T;
+              tabTeam?: T;
+              tabEnterprise?: T;
+              unit?: T;
+              soon?:
+                | T
+                | {
+                    tabs?: T;
+                    eyebrow?: T;
+                    title?: T;
+                    text?: T;
+                    label?: T;
+                    href?: T;
+                  };
+              bar?:
+                | T
+                | {
+                    figure?: T;
+                    text?: T;
+                    muted?: T;
+                    label?: T;
+                    href?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        download?:
+          | T
+          | {
+              device?: T;
+              heading?: T;
+              text?: T;
+              version?: T;
+              buttonLabel?: T;
+              othersLabel?: T;
+              othersNote?: T;
+              modalTitle?: T;
+              soonLabel?: T;
+              platforms?:
+                | T
+                | {
+                    os?: T;
+                    name?: T;
+                    note?: T;
+                    variants?:
+                      | T
+                      | {
+                          label?: T;
+                          note?: T;
+                          href?: T;
+                          arch?: T;
+                          soon?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        guides?:
+          | T
+          | {
+              device?: T;
+              heading?: T;
+              text?: T;
+              limit?: T;
+              more?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              prevLabel?: T;
+              nextLabel?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faq?:
+          | T
+          | {
+              device?: T;
+              heading?: T;
+              intro?: T;
+              figure?: T;
+              contactLabel?: T;
+              contactHref?: T;
+              id?: T;
+              blockName?: T;
+            };
+        orgPulse?:
+          | T
+          | {
+              device?: T;
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              primary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              people?:
+                | T
+                | {
+                    name?: T;
+                    photo?: T;
+                    id?: T;
+                  };
+              pods?:
+                | T
+                | {
+                    name?: T;
+                    person?: T;
+                    agent?: T;
+                    status?: T;
+                    id?: T;
+                  };
+              handoffs?:
+                | T
+                | {
+                    from?: T;
+                    to?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        guideIndex?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              allLabel?: T;
+              featuredLabel?: T;
+              readLabel?: T;
+              teamLabel?: T;
+              id?: T;
+              blockName?: T;
+            };
+        pageHero?:
+          | T
+          | {
+              device?: T;
+              eyebrow?: T;
+              before?: T;
+              after?: T;
+              text?: T;
+              primary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              note?: T;
+              visual?: T;
+              brief?:
+                | T
+                | {
+                    title?: T;
+                    greeting?: T;
+                    items?:
+                      | T
+                      | {
+                          status?: T;
+                          text?: T;
+                          time?: T;
+                          tool?: T;
+                          id?: T;
+                        };
+                    approve?: T;
+                    review?: T;
+                  };
+              image?: T;
+              updated?: T;
+              id?: T;
+              blockName?: T;
+            };
+        featureGrid?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    icon?: T;
+                    character?: T;
+                    tag?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        steps?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        prose?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              toc?: T;
+              summaryTitle?: T;
+              summary?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              docs?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              help?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    link?:
+                      | T
+                      | {
+                          label?: T;
+                          href?: T;
+                        };
+                  };
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contact?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              channels?:
+                | T
+                | {
+                    icon?: T;
+                    label?: T;
+                    value?: T;
+                    href?: T;
+                    note?: T;
+                    id?: T;
+                  };
+              hours?: T;
+              topics?: T;
+              submitLabel?: T;
+              success?: T;
+              id?: T;
+              blockName?: T;
+            };
+        useCases?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              personas?:
+                | T
+                | {
+                    label?: T;
+                    who?: T;
+                    tint?: T;
+                    avatar?: T;
+                    items?:
+                      | T
+                      | {
+                          ask?: T;
+                          result?: T;
+                          tool?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ctaBand?:
+          | T
+          | {
+              device?: T;
+              heading?: T;
+              text?: T;
+              primary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        assistantRun?:
+          | T
+          | {
+              device?: T;
+              eyebrow?: T;
+              before?: T;
+              after?: T;
+              text?: T;
+              primary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              asSection?: T;
+              pickLabel?: T;
+              scenarios?:
+                | T
+                | {
+                    chip?: T;
+                    reply?: T;
+                    url?: T;
+                    steps?: T;
+                    approval?: T;
+                    vault?: T;
+                    resultTitle?: T;
+                    resultLines?: T;
+                    memory?: T;
+                    schedule?: T;
+                    tool?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        lifeAreas?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              areas?:
+                | T
+                | {
+                    title?: T;
+                    character?: T;
+                    tint?: T;
+                    ask?: T;
+                    results?: T;
+                    before?: T;
+                    yourPart?: T;
+                    id?: T;
+                  };
+              mHeading?: T;
+              mText?: T;
+              beforeLabel?: T;
+              afterLabel?: T;
+              yourLabel?: T;
+              id?: T;
+              blockName?: T;
+            };
+        powers?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    visual?: T;
+                    lines?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        personalHero?:
+          | T
+          | {
+              device?: T;
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              primary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              note?: T;
+              clock?: T;
+              date?: T;
+              notes?:
+                | T
+                | {
+                    text?: T;
+                    time?: T;
+                    ask?: T;
+                    done?: T;
+                    id?: T;
+                  };
+              floats?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    tool?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        dayline?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              youPhoto?: T;
+              items?:
+                | T
+                | {
+                    time?: T;
+                    who?: T;
+                    night?: T;
+                    title?: T;
+                    text?: T;
+                    tool?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        relay?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              flows?:
+                | T
+                | {
+                    trigger?: T;
+                    hops?:
+                      | T
+                      | {
+                          name?: T;
+                          character?: T;
+                          avatar?: T;
+                          tint?: T;
+                          action?: T;
+                          id?: T;
+                        };
+                    report?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        beforeAfter?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              beforeLabel?: T;
+              afterLabel?: T;
+              rows?:
+                | T
+                | {
+                    task?: T;
+                    before?: T;
+                    after?: T;
+                    agent?: T;
+                    avatar?: T;
+                    tint?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        controlRoom?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              url?: T;
+              tabs?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    visual?: T;
+                    lines?: T;
+                    status?: T;
+                    id?: T;
+                  };
+              watchLabel?: T;
+              controlLabel?: T;
+              controlNote?: T;
+              id?: T;
+              blockName?: T;
+            };
+        planBand?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              from?: T;
+              price?: T;
+              unit?: T;
+              yearlyNote?: T;
+              items?: T;
+              primary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        teamBuilder?:
+          | T
+          | {
+              device?: T;
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              primary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              youLabel?: T;
+              types?:
+                | T
+                | {
+                    label?: T;
+                    line?: T;
+                    seats?:
+                      | T
+                      | {
+                          role?: T;
+                          human?: T;
+                          character?: T;
+                          tint?: T;
+                          duty?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        teamPool?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              facts?: T;
+              poolLabel?: T;
+              members?:
+                | T
+                | {
+                    name?: T;
+                    avatar?: T;
+                    tint?: T;
+                    used?: T;
+                    cap?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        adminConsole?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              orgName?: T;
+              people?:
+                | T
+                | {
+                    name?: T;
+                    photo?: T;
+                    id?: T;
+                  };
+              tabs?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    kind?: T;
+                    rows?: T;
+                    extra?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        orgHero?:
+          | T
+          | {
+              device?: T;
+              asSection?: T;
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              primary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              beforeLabel?: T;
+              afterLabel?: T;
+              members?: T;
+              people?:
+                | T
+                | {
+                    name?: T;
+                    photo?: T;
+                    id?: T;
+                  };
+              billLabel?: T;
+              orgTitle?: T;
+              orgLines?: T;
+              id?: T;
+              blockName?: T;
+            };
+        seatPlanner?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              seats?: T;
+              roster?: T;
+              addNote?: T;
+              removeNote?: T;
+              facts?: T;
+              id?: T;
+              blockName?: T;
+            };
+        securityQa?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              items?:
+                | T
+                | {
+                    q?: T;
+                    a?: T;
+                    tag?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        orgFlow?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              people?:
+                | T
+                | {
+                    name?: T;
+                    photo?: T;
+                    id?: T;
+                  };
+              layout?: T;
+              treeTitle?: T;
+              levels?:
+                | T
+                | {
+                    role?: T;
+                    note?: T;
+                    nodes?: T;
+                    id?: T;
+                  };
+              flowTitle?: T;
+              steps?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        aboutStory?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              statement?: T;
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        teamGrid?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              members?:
+                | T
+                | {
+                    name?: T;
+                    role?: T;
+                    photo?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        companyFacts?:
+          | T
+          | {
+              device?: T;
+              anchor?: T;
+              heading?: T;
+              text?: T;
+              cardTitle?: T;
+              facts?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              points?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              source?: T;
+              sourceLink?: T;
+              id?: T;
+              blockName?: T;
+            };
+        mobileAsk?:
+          | T
+          | {
+              device?: T;
+              heading?: T;
+              text?: T;
+              micLabel?: T;
+              listening?: T;
+              orTap?: T;
+              prompts?:
+                | T
+                | {
+                    ask?: T;
+                    keywords?: T;
+                    agent?: T;
+                    replies?: T;
+                    id?: T;
+                  };
+              fallback?: T;
+              id?: T;
+              blockName?: T;
+            };
+        mobileApprove?:
+          | T
+          | {
+              device?: T;
+              heading?: T;
+              text?: T;
+              agent?: T;
+              title?: T;
+              body?: T;
+              approve?: T;
+              later?: T;
+              done?: T;
+              replay?: T;
+              id?: T;
+              blockName?: T;
+            };
+        mobileInstall?:
+          | T
+          | {
+              device?: T;
+              heading?: T;
+              text?: T;
+              places?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              cta?: T;
+              sheetTitle?: T;
+              store?: T;
+              storeHref?: T;
+              install?: T;
+              iosHint?: T;
+              share?: T;
+              shareText?: T;
+              copied?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bots_select".
+ */
+export interface BotsSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  order?: T;
+  avatar?: T;
+  figure?: T;
+  tint?: T;
+  status?: T;
+  inHero?: T;
+  inJobs?: T;
+  jobTitle?: T;
+  jobText?: T;
+  script?:
+    | T
+    | {
+        kind?: T;
+        text?: T;
+        via?: T;
+        cardLabel?: T;
+        cardTitle?: T;
+        cardLines?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "plans_select".
+ */
+export interface PlansSelect<T extends boolean = true> {
+  name?: T;
+  audience?: T;
+  order?: T;
+  price?: T;
+  priceNote?: T;
+  billing?: T;
+  cta?: T;
+  ctaHref?: T;
+  includesLabel?: T;
+  features?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs_select".
+ */
+export interface FaqsSelect<T extends boolean = true> {
+  question?: T;
+  answer?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guides_select".
+ */
+export interface GuidesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  audience?: T;
+  color?: T;
+  closeup?: T;
+  figure?: T;
+  summary?: T;
+  day?:
+    | T
+    | {
+        time?: T;
+        text?: T;
+        id?: T;
+      };
+  body?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "integrations_select".
+ */
+export interface IntegrationsSelect<T extends boolean = true> {
+  name?: T;
+  category?: T;
+  logo?: T;
+  inStrip?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ai-providers_select".
+ */
+export interface AiProvidersSelect<T extends boolean = true> {
+  name?: T;
+  logo?: T;
+  mono?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages_select".
+ */
+export interface MessagesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  company?: T;
+  topic?: T;
+  message?: T;
+  page?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -258,24 +2781,6 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -316,6 +2821,582 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header".
+ */
+export interface Header {
+  id: number;
+  links?:
+    | {
+        label: string;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  login: {
+    label: string;
+    href: string;
+    id?: string | null;
+  };
+  signup: {
+    label: string;
+    href: string;
+    id?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: number;
+  cta?: {
+    show?: boolean | null;
+    avatars?:
+      | {
+          image: number | Media;
+          role?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    heading?: string | null;
+    text?: string | null;
+    primary?: {
+      label?: string | null;
+      href?: string | null;
+    };
+    secondary?: {
+      label?: string | null;
+      href?: string | null;
+    };
+  };
+  logoAlt?: string | null;
+  /**
+   * فوتر برای سه ستون طراحی شده؛ هر ستون تا ۶ لینک.
+   */
+  columns?:
+    | {
+        title: string;
+        links?:
+          | {
+              label: string;
+              href: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  copyright?: string | null;
+  language?: string | null;
+  socials?:
+    | {
+        network: 'x' | 'instagram' | 'telegram' | 'linkedin' | 'github';
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "settings".
+ */
+export interface Setting {
+  id: number;
+  /**
+   * بازدیدکننده می‌تواند با دکمه‌ی بالای صفحه تم را عوض کند؛ انتخابش در مرورگرش ذخیره می‌شود.
+   */
+  defaultTheme: 'system' | 'dark' | 'light';
+  /**
+   * هر بار که سایت باز می‌شود یکی از این‌ها تصادفی انتخاب می‌شود: رنگش رنگ اصلی سایت می‌شود و کاراکترش در هیرو و بخش دوم می‌آید. کنتراست متن خودکار تنظیم می‌شود.
+   */
+  accents?:
+    | {
+        name: string;
+        color: string;
+        avatar: number | Media;
+        figure: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * متن‌های ثابت صفحه‌ی هر راهنما (/guides/...). {team} با نام تیم و {n} با عدد جایگزین می‌شود.
+   */
+  guide?: {
+    back?: string | null;
+    team?: string | null;
+    minutes?: string | null;
+    toc?: string | null;
+    helpTitle?: string | null;
+    helpText?: string | null;
+    helpLink?: {
+      label?: string | null;
+      href?: string | null;
+    };
+    moreHeading?: string | null;
+    read?: string | null;
+  };
+  siteTitle?: string | null;
+  siteDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * متن‌های کوچک رابط سایت. {n}، {team} و مانند آن‌ها با عدد یا نام جایگزین می‌شوند؛ آن‌ها را نگه دار.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "labels".
+ */
+export interface Label {
+  id: number;
+  mobile?: {
+    now?: string | null;
+    vaultNote?: string | null;
+    chatWith?: string | null;
+    highlights?: string | null;
+    prev?: string | null;
+    next?: string | null;
+    play?: string | null;
+    pause?: string | null;
+  };
+  common?: {
+    skip?: string | null;
+    footerTagline?: string | null;
+    kuru?: string | null;
+    you?: string | null;
+    teammate?: string | null;
+    youSay?: string | null;
+    youGet?: string | null;
+    approve?: string | null;
+    change?: string | null;
+    approved?: string | null;
+    waitChanges?: string | null;
+    allow?: string | null;
+    deny?: string | null;
+    replay?: string | null;
+    again?: string | null;
+    later?: string | null;
+    people?: string | null;
+    cardHolder?: string | null;
+    expiry?: string | null;
+    moreApps?: string | null;
+    done?: string | null;
+    waitYou?: string | null;
+    planned?: string | null;
+    monthly?: string | null;
+    yearly?: string | null;
+  };
+  app?: {
+    reply1?: string | null;
+    reply2?: string | null;
+    reply3?: string | null;
+    changeAsk?: string | null;
+    waitingYou?: string | null;
+    connect?: string | null;
+    computer?: string | null;
+    working?: string | null;
+    finished?: string | null;
+    inControl?: string | null;
+    takeControl?: string | null;
+    giveBack?: string | null;
+    now?: string | null;
+  };
+  assistant?: {
+    name?: string | null;
+    jobDone?: string | null;
+    working?: string | null;
+    online?: string | null;
+    empty?: string | null;
+    stop?: string | null;
+    declined?: string | null;
+    remembered?: string | null;
+    scheduled?: string | null;
+    live?: string | null;
+    waitAsk?: string | null;
+    handsOn?: string | null;
+    steps?: string | null;
+    returnControl?: string | null;
+  };
+  personal?: {
+    allDay?: string | null;
+    kuruWork?: string | null;
+    yourTime?: string | null;
+  };
+  teams?: {
+    relayIdle?: string | null;
+    relayRunning?: string | null;
+    inbox?: string | null;
+    human?: string | null;
+    kuruMate?: string | null;
+    teamSum?: string | null;
+    poolSplit?: string | null;
+    cap?: string | null;
+    topUse?: string | null;
+    member?: string | null;
+    role?: string | null;
+    limit?: string | null;
+    mateOf?: string | null;
+    workAll?: string | null;
+    workOn?: string | null;
+    workDone?: string | null;
+    workDoneTab?: string | null;
+    withMate?: string | null;
+    workFilter?: string | null;
+    mateArrives?: string | null;
+    newMate?: string | null;
+    periodStart?: string | null;
+    today?: string | null;
+    renewal?: string | null;
+    activeSeats?: string | null;
+    seatOn?: string | null;
+    seatNew?: string | null;
+    seatLeaving?: string | null;
+  };
+  contact?: {
+    name?: string | null;
+    email?: string | null;
+    company?: string | null;
+    optional?: string | null;
+    topic?: string | null;
+    message?: string | null;
+    errName?: string | null;
+    errEmail?: string | null;
+    errMessage?: string | null;
+    errSend?: string | null;
+    another?: string | null;
+  };
+  pricing?: {
+    quarterly?: string | null;
+    payMonthly?: string | null;
+    payQuarterly?: string | null;
+    payYearly?: string | null;
+    pick?: string | null;
+    off?: string | null;
+    payable?: string | null;
+    forYear?: string | null;
+    forQuarter?: string | null;
+    million?: string | null;
+    saving?: string | null;
+    version?: string | null;
+    mac?: string | null;
+    windows?: string | null;
+    linux?: string | null;
+    ios?: string | null;
+    android?: string | null;
+  };
+  guides?: {
+    today?: string | null;
+    team?: string | null;
+    full?: string | null;
+    doneCount?: string | null;
+    prev?: string | null;
+    next?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header_select".
+ */
+export interface HeaderSelect<T extends boolean = true> {
+  links?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  login?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  signup?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  cta?:
+    | T
+    | {
+        show?: T;
+        avatars?:
+          | T
+          | {
+              image?: T;
+              role?: T;
+              id?: T;
+            };
+        heading?: T;
+        text?: T;
+        primary?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        secondary?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  logoAlt?: T;
+  columns?:
+    | T
+    | {
+        title?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  copyright?: T;
+  language?: T;
+  socials?:
+    | T
+    | {
+        network?: T;
+        href?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "settings_select".
+ */
+export interface SettingsSelect<T extends boolean = true> {
+  defaultTheme?: T;
+  accents?:
+    | T
+    | {
+        name?: T;
+        color?: T;
+        avatar?: T;
+        figure?: T;
+        id?: T;
+      };
+  guide?:
+    | T
+    | {
+        back?: T;
+        team?: T;
+        minutes?: T;
+        toc?: T;
+        helpTitle?: T;
+        helpText?: T;
+        helpLink?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        moreHeading?: T;
+        read?: T;
+      };
+  siteTitle?: T;
+  siteDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "labels_select".
+ */
+export interface LabelsSelect<T extends boolean = true> {
+  mobile?:
+    | T
+    | {
+        now?: T;
+        vaultNote?: T;
+        chatWith?: T;
+        highlights?: T;
+        prev?: T;
+        next?: T;
+        play?: T;
+        pause?: T;
+      };
+  common?:
+    | T
+    | {
+        skip?: T;
+        footerTagline?: T;
+        kuru?: T;
+        you?: T;
+        teammate?: T;
+        youSay?: T;
+        youGet?: T;
+        approve?: T;
+        change?: T;
+        approved?: T;
+        waitChanges?: T;
+        allow?: T;
+        deny?: T;
+        replay?: T;
+        again?: T;
+        later?: T;
+        people?: T;
+        cardHolder?: T;
+        expiry?: T;
+        moreApps?: T;
+        done?: T;
+        waitYou?: T;
+        planned?: T;
+        monthly?: T;
+        yearly?: T;
+      };
+  app?:
+    | T
+    | {
+        reply1?: T;
+        reply2?: T;
+        reply3?: T;
+        changeAsk?: T;
+        waitingYou?: T;
+        connect?: T;
+        computer?: T;
+        working?: T;
+        finished?: T;
+        inControl?: T;
+        takeControl?: T;
+        giveBack?: T;
+        now?: T;
+      };
+  assistant?:
+    | T
+    | {
+        name?: T;
+        jobDone?: T;
+        working?: T;
+        online?: T;
+        empty?: T;
+        stop?: T;
+        declined?: T;
+        remembered?: T;
+        scheduled?: T;
+        live?: T;
+        waitAsk?: T;
+        handsOn?: T;
+        steps?: T;
+        returnControl?: T;
+      };
+  personal?:
+    | T
+    | {
+        allDay?: T;
+        kuruWork?: T;
+        yourTime?: T;
+      };
+  teams?:
+    | T
+    | {
+        relayIdle?: T;
+        relayRunning?: T;
+        inbox?: T;
+        human?: T;
+        kuruMate?: T;
+        teamSum?: T;
+        poolSplit?: T;
+        cap?: T;
+        topUse?: T;
+        member?: T;
+        role?: T;
+        limit?: T;
+        mateOf?: T;
+        workAll?: T;
+        workOn?: T;
+        workDone?: T;
+        workDoneTab?: T;
+        withMate?: T;
+        workFilter?: T;
+        mateArrives?: T;
+        newMate?: T;
+        periodStart?: T;
+        today?: T;
+        renewal?: T;
+        activeSeats?: T;
+        seatOn?: T;
+        seatNew?: T;
+        seatLeaving?: T;
+      };
+  contact?:
+    | T
+    | {
+        name?: T;
+        email?: T;
+        company?: T;
+        optional?: T;
+        topic?: T;
+        message?: T;
+        errName?: T;
+        errEmail?: T;
+        errMessage?: T;
+        errSend?: T;
+        another?: T;
+      };
+  pricing?:
+    | T
+    | {
+        quarterly?: T;
+        payMonthly?: T;
+        payQuarterly?: T;
+        payYearly?: T;
+        pick?: T;
+        off?: T;
+        payable?: T;
+        forYear?: T;
+        forQuarter?: T;
+        million?: T;
+        saving?: T;
+        version?: T;
+        mac?: T;
+        windows?: T;
+        linux?: T;
+        ios?: T;
+        android?: T;
+      };
+  guides?:
+    | T
+    | {
+        today?: T;
+        team?: T;
+        full?: T;
+        doneCount?: T;
+        prev?: T;
+        next?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

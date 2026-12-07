@@ -1,0 +1,49 @@
+/* About page. Every section uses the same container: .wrap → var(--content). */
+.ab-head{max-width:640px;margin-block-end:40px}
+.ab-head h2{font-size:clamp(28px,3.2vw,42px)}
+.ab-head p{color:var(--muted);font-size:var(--t-lead);margin-block-start:10px}
+
+.st2-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.st2-side{position:sticky;top:112px}
+.st2-side h2{font-size:15px;font-weight:600;color:var(--accent);margin-block-end:16px}
+.st2-statement{font-size:clamp(26px,3vw,40px);font-weight:800;line-height:1.4;text-wrap:balance}
+.st2-body{columns:2;column-gap:40px}
+.st2-body>*{break-inside:avoid}
+.st2-body h2{column-span:all}
+
+.pp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pp-grid li{display:grid;gap:4px}
+.pp-photo{aspect-ratio:5/6;border-radius:var(--r-xl);overflow:hidden;background:var(--card);margin-block-end:12px;display:grid;place-items:center}
+.pp-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--spring)}
+.pp-grid li:hover .pp-photo img{transform:scale(1.03)}
+.pp-photo span{font-size:48px;font-weight:800;color:var(--muted)}
+.pp-grid b{font-size:17px}
+.pp-grid small{color:var(--muted);font-size:13.5px}
+
+/* feature cards with a character pose */
+.s-feat .ft-pose{width:120px;height:120px;object-fit:contain;margin-block-end:6px;filter:drop-shadow(var(--halo-drop))}
+
+@media (max-width:900px){
+  .st2-grid{grid-template-columns:1fr;gap:28px}
+  .st2-side{position:static}
+  .st2-body{columns:1}
+  .pp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* company record: claim + points beside a certificate-like card */
+.cf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.cf-side h2{font-size:clamp(28px,3.2vw,42px)}
+.cf-side>p{color:var(--muted);font-size:var(--t-lead);margin-block-start:12px;max-width:560px}
+.cf-points{display:grid;gap:20px;margin-block-start:32px}
+.cf-points li{display:grid;gap:4px;padding-inline-start:16px;border-inline-start:2px solid var(--accent)}
+.cf-points b{font-size:17px}
+.cf-points span{color:var(--muted);font-size:15px;line-height:1.8}
+.cf-card{margin:0;padding:32px;border-radius:var(--r-xl);background:var(--card);border:1px solid var(--line, rgb(127 127 127 / .18))}
+.cf-card figcaption{font-weight:800;font-size:18px;margin-block-end:16px;padding-block-end:16px;border-block-end:1px dashed var(--line, rgb(127 127 127 / .3))}
+.cf-card dl{display:grid;margin:0}
+.cf-card dl>div{display:flex;justify-content:space-between;gap:16px;padding-block:14px;border-block-end:1px solid var(--line, rgb(127 127 127 / .14))}
+.cf-card dl>div:last-child{border:0}
+.cf-card dt{color:var(--muted);font-size:14px}
+.cf-card dd{margin:0;font-weight:700;text-align:end;font-variant-numeric:tabular-nums}
+.cf-src{display:inline-block;margin-block-start:16px;font-size:13px;color:var(--accent)}
+@media (max-width:900px){.cf-grid{grid-template-columns:1fr;gap:32px}.cf-card{padding:24px}}

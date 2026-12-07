@@ -1,0 +1,54 @@
+.s-aiAccount { overflow: clip; }
+.s-aiAccount .aa-h {
+  text-align: center; margin: 0 auto; max-width: 760px;
+  font-size: var(--t-h2); line-height: 1.2; font-weight: 800; letter-spacing: -0.01em;
+}
+.s-aiAccount .aa-band {
+  position: relative; margin-block: clamp(48px, 6vw, 80px);
+  margin-inline: -4vw; /* wider than the viewport so the tilted edges never show */
+  background: var(--accent, #5aa9f0); transform: rotate(-2deg);
+  padding-block: 22px; overflow: hidden;
+}
+.s-aiAccount .aa-track { display: flex; width: max-content; direction: rtl; will-change: transform; }
+.s-aiAccount .aa-set { display: flex; gap: 40px; padding-inline-end: 40px; margin: 0; padding-block: 0; padding-inline-start: 0; list-style: none; flex-shrink: 0; }
+.s-aiAccount .aa-item { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.s-aiAccount .aa-tile {
+  width: 48px; height: 48px; border-radius: 14px; background:var(--inv);
+  display: grid; place-items: center; box-shadow: 0 2px 6px rgb(0 0 0 / .12);
+}
+.s-aiAccount .aa-tile img { width: 26px; height: 26px; object-fit: contain; color: #111; }
+.s-aiAccount .aa-tile img.aa-mono { filter: brightness(0); }
+.s-aiAccount .aa-letter { font-weight: 800; font-size: 18px; color:var(--inv-fg); }
+.s-aiAccount .aa-name { color:var(--inv-fg); font-weight: 700; font-size: 16px; white-space: nowrap; direction: ltr; }
+.s-aiAccount .aa-cols {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+  max-width: var(--content); margin-inline: auto;
+}
+.s-aiAccount .aa-cols p { margin: 0; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.8; }
+@media (max-width: 768px) {
+  .s-aiAccount .aa-cols { grid-template-columns: 1fr; gap: 20px; max-width: 460px; }
+  .s-aiAccount .aa-band { padding-block: 16px; }
+  .s-aiAccount .aa-tile { width: 40px; height: 40px; border-radius: 12px; }
+  .s-aiAccount .aa-tile img { width: 22px; height: 22px; }
+  .s-aiAccount .aa-name { font-size: 14px; }
+  .s-aiAccount .aa-set { gap: 28px; padding-inline-end: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-aiAccount .aa-band { overflow-x: auto; }
+}
+/* stitched seams along the band's top and bottom, like the plush characters */
+.s-aiAccount .aa-band { position: relative; }
+.s-aiAccount .aa-band::before,
+.s-aiAccount .aa-band::after {
+  content: ""; position: absolute; inset-inline: 0; height: 0; z-index: 2; pointer-events: none;
+  border-top: 1.5px dashed rgb(255 255 255 / .55);
+}
+.s-aiAccount .aa-band::before { top: 7px; }
+.s-aiAccount .aa-band::after { bottom: 7px; }
+.s-aiAccount .aa-band::before,.s-aiAccount .aa-band::after { border-top: 2px dashed rgb(255 255 255 / .7); }
+.s-aiAccount .aa-band::before { top: 8px; }
+.s-aiAccount .aa-band::after { bottom: 8px; }
+/* translucent white tiles on the accent band, same in both themes, so every logo reads */
+.s-aiAccount .aa-tile{background:rgb(255 255 255/.9);box-shadow:inset 0 0 0 1px rgb(255 255 255/.6),0 4px 12px -4px rgb(0 0 0/.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.s-aiAccount .aa-letter{color:#111}
+.s-aiAccount .aa-name{color:#fff}

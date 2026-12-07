@@ -1,0 +1,17 @@
+/* coming-soon page: one card, the visit's agent beside the copy */
+.soon{padding-block:48px 96px}
+.soon .soon-card{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end;gap:32px;max-width:var(--wrap);min-height:520px;margin-inline:auto;padding:64px 64px 0;border-radius:var(--r-xl);overflow:hidden;background:radial-gradient(80% 110% at 85% 110%,var(--accent-soft) 0%,var(--card) 60%);box-shadow:var(--halo-lg)}
+.soon .soon-copy{align-self:center;padding-block-end:64px;text-align:start}
+.soon .hero-h1{justify-content:flex-start}
+.soon .hero-ctas{justify-content:flex-start}
+.soon .soon-eyebrow::before{box-shadow:0 0 0 4px var(--accent-soft);animation:soon-pulse 2s var(--spring) infinite}
+.soon .soon-fig{align-self:end;justify-self:center;width:min(360px,100%);aspect-ratio:4/5;background:var(--agent-pose-present,var(--agent-figure)) 50% 100%/contain no-repeat}
+@keyframes soon-pulse{50%{box-shadow:0 0 0 8px transparent}}
+@media (prefers-reduced-motion:reduce){.soon .soon-eyebrow::before{animation:none}}
+@media (max-width:760px){
+  .soon{padding-block:24px 64px}
+  .soon .soon-card{grid-template-columns:1fr;min-height:0;padding:32px 24px 0;gap:8px}
+  .soon .soon-copy{padding-block-end:8px}
+  .soon .soon-fig{width:220px}
+}
+.soon .hero-h1 span{white-space:pre-line}

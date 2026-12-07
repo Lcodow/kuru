@@ -1,0 +1,87 @@
+@font-face{font-family:IRANYekan;src:url(/fonts/yekan-light.ttf) format("truetype");font-weight:300;font-display:swap}
+@font-face{font-family:IRANYekan;src:url(/fonts/yekan-regular.ttf) format("truetype");font-weight:400 500;font-display:swap}
+@font-face{font-family:IRANYekan;src:url(/fonts/yekan-bold.ttf) format("truetype");font-weight:600 900;font-display:swap}
+/* Latin range only, from the visitor's system UI font — keeps English crisp next to Persian */
+@font-face{font-family:KuruLatin;src:local("SF Pro Text"),local(".SF NS Text"),local("Segoe UI"),local("Roboto"),local("Helvetica Neue"),local("Arial");font-weight:300 500;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2122}
+@font-face{font-family:KuruLatin;src:local("SF Pro Text Semibold"),local("Segoe UI Semibold"),local("Roboto Medium"),local("Helvetica Neue Medium"),local("Arial Bold");font-weight:600 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2122}
+
+/*
+  KURU design tokens.
+  Two themes on <html data-theme="dark|light">. Components only use semantic names.
+  Product screens (app, phone, computer) sit in `.on-dark`; they follow the page theme like everything else.
+*/
+:root,
+[data-theme="dark"],
+.on-dark{
+  --bg:#000;            /* page */
+  --card:#141416;       /* raised surface */
+  --raise:#1c1d20;      /* control on a surface */
+  --card-2:#26272b;     /* stronger control / secondary button */
+  --sunken:#0b0b0c;     /* inset area inside a card */
+  --line:#222327;       /* hairline */
+  --fg:#f2f3f5;         /* text */
+  --soft:#c9cdd4;       /* secondary text */
+  --muted:#8a8f98;      /* tertiary text */
+  --inv:#f2f3f5;        /* primary button */
+  --inv-fg:#0b0b0c;
+  --inv-hover:#ffffff;
+  --tint-1:rgb(255 255 255 / .05);
+  --tint-2:rgb(255 255 255 / .1);
+  --tint-3:rgb(255 255 255 / .22);
+  --accent:#5aa9f0; --accent-strong:#3f8fe0; --accent-soft:rgb(90 169 240 / .16);
+  --ok:#3ddc97; --ok-soft:rgb(22 196 122 / .14); --warn:#ee7944; --warn-soft:rgb(238 121 68 / .16);
+  --stitch:rgb(255 255 255 / .14);
+  --shadow:0 24px 80px -16px rgb(0 0 0 / .7);
+  /* halos: soft, wide, no hard edge; one family for the whole site */
+  --halo-lg:0 0 0 1px var(--tint-1),0 30px 100px -20px rgb(0 0 0 / .75),0 0 60px -10px rgb(255 255 255 / .04);
+  --halo-sm:0 8px 32px -8px rgb(0 0 0 / .55);
+  --halo-drop:0 18px 30px rgb(0 0 0 / .32);
+  --logo-filter:brightness(0) invert(1);
+  --halo-accent:0 12px 44px -10px color-mix(in srgb,var(--accent) 60%,transparent);
+  color-scheme:dark;
+}
+[data-theme="light"],
+[data-theme="light"] .on-dark{
+  --bg:#f4f5f7;
+  --card:#ffffff;
+  --raise:#f1f0eb;
+  --card-2:#e8e7e1;
+  --sunken:#faf9f6;
+  --line:#e7e5df;
+  --fg:#111318;
+  --soft:#3d424b;
+  --muted:#6b717c;
+  --inv:#111318;
+  --inv-fg:#ffffff;
+  --inv-hover:#000;
+  --tint-1:rgb(17 19 24 / .04);
+  --tint-2:rgb(17 19 24 / .08);
+  --tint-3:rgb(17 19 24 / .18);
+  --accent:#2f7fe0; --accent-strong:#2f7fe0; --accent-soft:rgb(47 127 224 / .12);
+  --ok:#119c62; --ok-soft:rgb(17 156 98 / .12); --warn:#d9612b; --warn-soft:rgb(217 97 43 / .12);
+  --stitch:rgb(17 19 24 / .14);
+  --shadow:0 24px 80px -20px rgb(17 19 24 / .16);
+  --halo-lg:0 0 0 1px var(--tint-1),0 30px 100px -24px rgb(17 19 24 / .18),0 0 40px -12px rgb(17 19 24 / .06);
+  --halo-sm:0 8px 32px -10px rgb(17 19 24 / .16);
+  --halo-drop:0 16px 26px rgb(17 19 24 / .16);
+  --logo-filter:none;
+  color-scheme:light;
+}
+
+:root{
+  /* type — IRANYekan on a 1.25 scale */
+  /* one stack: Latin characters use the system Latin face (KuruLatin), Persian uses IRANYekan */
+  --font:KuruLatin,IRANYekan,Tahoma,sans-serif;
+  --latin:KuruLatin,"SF Pro Display",system-ui,sans-serif;
+  /* 1.2 scale, 15px base; Persian needs looser leading than Latin */
+  --t-h1:52px; --t-h2:clamp(24px,2.3vw,32px); --t-h3:18px;
+  --t-lead:15.5px; --t-body:15px; --t-ui:14px; --t-small:13px; --t-micro:12px;
+  --t-xl:20px; --t-display:32px;
+  --lh-tight:1.3; --lh-head:1.45; --lh-body:1.9;
+  /* shape + space (8pt) */
+  --r-s:12px; --r:18px; --r-l:24px; --r-xl:32px; --pill:999px;
+  --content:1120px; --wrap:calc(var(--content) + 2 * var(--gut)); --gut:24px; --sec:clamp(64px,7vw,112px);
+  --spring:cubic-bezier(.25,1,.5,1);
+  /* layers, low to high */
+  --z-header:40; --z-dock:50; --z-sheet:60; --z-sheet-top:61; --z-modal:90; --z-modal-top:91; --z-overlay:300; --z-overlay-top:301;
+}

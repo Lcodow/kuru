@@ -1,0 +1,182 @@
+/*
+  OS 27 layer — every product demo follows one system.
+  macOS 27: big-radius window, toolbar that floats as Liquid Glass over the content,
+  floating glass sidebar, 12px traffic lights, capsule controls, hairline edge, soft native shadow.
+  iOS 27: glass capsules and cards over the screen, 20pt bubbles, 26pt notification platters.
+  `:root body` keeps these above the per-section files, whichever order they load in.
+  Colours come only from tokens, so an active agent's colour (rule 1) still comes through.
+*/
+:root{
+  --os-win-r:26px;            /* window corner */
+  --os-side-r:18px;           /* floating sidebar */
+  --os-ctl-h:34px;            /* toolbar control */
+  --os-glass:color-mix(in srgb,var(--card) 72%,transparent);
+  --os-glass-strong:color-mix(in srgb,var(--card) 86%,transparent);
+  --os-edge:inset 0 0 0 .5px var(--tint-3),inset 0 1px 0 rgb(255 255 255 / .06);
+  --os-blur:blur(28px) saturate(1.6);
+  --os-shadow:0 0 0 .5px rgb(0 0 0 / .4),0 2px 6px rgb(0 0 0 / .08),0 30px 70px -24px rgb(0 0 0 / .5);
+}
+[data-theme="light"]{
+  --os-edge:inset 0 0 0 .5px var(--tint-3),inset 0 1px 0 rgb(255 255 255 / .7);
+  --os-shadow:0 0 0 .5px rgb(0 0 0 / .14),0 2px 6px rgb(0 0 0 / .05),0 30px 70px -24px rgb(17 19 24 / .28);
+}
+
+/* ── macOS 27 window: hero app, assistant run, control room, admin console ── */
+:root body :is(.hero .app,.ar-pc,.ar-chat,.cr-win,.ac-win){
+  border-radius:var(--os-win-r);border:0;outline:0;
+  background:var(--card);box-shadow:var(--os-shadow)}
+:root body .cr-win.is-hands{box-shadow:0 0 0 2px var(--warn),var(--os-shadow)}
+
+/* traffic lights: 12px, 8px apart, system colours with a hairline rim */
+:root body :is(.lights,.ar-lights){display:flex;gap:8px;direction:ltr;flex:none}
+/* window controls sit top-left on every window, as in the home demo (bars are RTL, so they go last) */
+:root body :is(.ar-bar,.cr-bar,.ac-bar)>.ar-lights{order:9}
+:root body :is(.lights,.ar-lights) i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgb(0 0 0 / .2)}
+:root body :is(.lights,.ar-lights) i:nth-child(1){background:#ff5f57}
+:root body :is(.lights,.ar-lights) i:nth-child(2){background:#febc2e}
+:root body :is(.lights,.ar-lights) i:nth-child(3){background:#28c840}
+
+/* toolbar: no separate grey strip — glass over the window, 52pt tall */
+:root body :is(.ar-bar,.cr-bar,.ac-bar){
+  position:relative;z-index:2;min-height:52px;gap:12px;padding:9px 14px;
+  background:var(--os-glass);-webkit-backdrop-filter:var(--os-blur);backdrop-filter:var(--os-blur);
+  box-shadow:0 .5px 0 var(--tint-2)}
+/* address field and toolbar items: glass capsules */
+:root body :is(.ar-url,.cr-url){height:var(--os-ctl-h);border-radius:var(--pill);padding-inline:16px;justify-content:center;background:var(--tint-1);box-shadow:var(--os-edge)}
+:root body .cr-mode{padding:3px;border-radius:var(--pill);background:var(--tint-1);box-shadow:var(--os-edge)}
+:root body .cr-mode button{height:30px;padding-inline:14px;border-radius:var(--pill);font-size:12.5px}
+:root body .cr-mode button[aria-checked=true]{background:var(--os-glass-strong);color:var(--fg);box-shadow:var(--os-edge),0 2px 8px -2px rgb(0 0 0 / .25)}
+:root body .cr-win.is-hands .cr-mode button[aria-checked=true]{background:var(--warn);color:#fff}
+:root body .ac-av{width:28px;height:28px;box-shadow:0 0 0 .5px var(--tint-3)}
+
+/* floating glass sidebar, inset from the window edge */
+:root body :is(.cr-side,.ac-side){
+  margin:8px;margin-inline-end:0;border:0;border-radius:var(--os-side-r);padding:10px;
+  background:var(--os-glass);-webkit-backdrop-filter:var(--os-blur);backdrop-filter:var(--os-blur);box-shadow:var(--os-edge)}
+:root body :is(.cr-tab,.ac-tab){border-radius:12px;padding:11px 14px}
+:root body :is(.cr-tab,.ac-tab)[aria-selected=true]{background:var(--accent-soft);box-shadow:none}
+:root body :is(.cr-tab,.ac-tab)[aria-selected=true] b{color:var(--accent)}
+:root body :is(.cr-pane,.ac-pane,.ar-screen){background-color:var(--card)}
+:root body :is(.ac-stats div,.ac-top){border-radius:16px;background:var(--sunken);box-shadow:var(--os-edge)}
+
+/* chat window (assistant run): the head is the toolbar */
+:root body .ar-chat-head{min-height:52px;padding:9px 16px;border:0;background:var(--os-glass);-webkit-backdrop-filter:var(--os-blur);backdrop-filter:var(--os-blur);box-shadow:0 .5px 0 var(--tint-2)}
+
+/* hero app: toolbar items as glass circles, composer as a capsule */
+:root body .hero .app-side{border:0;box-shadow:var(--os-edge);background:var(--os-glass)}
+:root body .hero .ic{border:0;background:var(--tint-1);box-shadow:var(--os-edge)}
+:root body .hero .who{border:0;background:var(--os-glass);box-shadow:var(--os-edge);-webkit-backdrop-filter:var(--os-blur);backdrop-filter:var(--os-blur)}
+:root body .hero .composer{border:0;border-radius:var(--pill);background:var(--os-glass);box-shadow:var(--os-edge),0 8px 24px -12px rgb(0 0 0 / .35);-webkit-backdrop-filter:var(--os-blur);backdrop-filter:var(--os-blur)}
+:root body .hero .app-search{border:0;border-radius:var(--pill);background:var(--tint-1);box-shadow:var(--os-edge)}
+
+/* messages: one bubble shape across mac and phone demos */
+:root body :is(.m-me,.m-bot p,.ar-me,.ar-bot,.dm-chat p){border-radius:20px}
+:root body :is(.ar-result,.ar-ask,.m-card,.comp){border-radius:18px}
+
+/* ── Download: the laptop window and the phone it becomes ── */
+:root body .s-download .dm-frame{border-radius:var(--os-win-r);background:var(--card);box-shadow:var(--os-shadow)}
+:root body .s-download .dm-bar{height:52px;border:0;background:var(--os-glass);-webkit-backdrop-filter:var(--os-blur);backdrop-filter:var(--os-blur);box-shadow:0 .5px 0 var(--tint-2)}
+:root body .s-download .dm-bar i{width:12px;height:12px;box-shadow:inset 0 0 0 .5px rgb(0 0 0 / .2)}
+:root body .s-download .dm-bar{gap:8px}
+:root body .s-download .dm-bot{background:var(--raise)}
+/* as a phone: iPhone corner (≈ 55pt on 440pt), Dynamic Island, no toolbar strip */
+:root body .s-download .is-phone .dm-frame{border-radius:44px;box-shadow:0 0 0 8px #0b0b0c,0 0 0 9px #3a3b40,0 40px 80px -30px rgb(0 0 0 / .5)}
+:root body .s-download .is-phone .dm-bar{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root body .s-download .dm-island{width:92px;height:28px;border-radius:var(--pill);margin-top:10px}
+:root body .s-download .dm-ok span{background:var(--accent-strong);color:var(--accent-on,#fff)}
+
+/* ── iOS 27 inside the phones (jobs, personal hero) ── */
+/* ── personal hero lock screen, iOS 27 ── */
+/* notifications: positioned by the component (open list ↔ stack), moved only with transform so it stays smooth */
+:root body .ph2-notes{--n-gap:1.9cqw;--n-peek:3.2cqw;position:relative;display:block;transition:height .55s var(--spring)}
+:root body .ph2-n{position:absolute;inset-inline:0;top:0;padding:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  transform-origin:50% 100%;transition:transform .55s var(--spring),height .55s var(--spring),opacity .35s}
+:root body .ph2-n-card{height:100%;overflow:hidden;padding:3.3cqw 3.7cqw;border-radius:5.3cqw;
+  background:rgb(118 118 128 / .3);-webkit-backdrop-filter:blur(30px) saturate(1.1) brightness(1.08);backdrop-filter:blur(30px) saturate(1.1) brightness(1.08);
+  box-shadow:inset 0 0 0 .5px rgb(255 255 255 / .22),inset 0 1px 0 rgb(255 255 255 / .3),0 6px 20px -10px rgb(0 0 0 / .35);transition:background .35s}
+:root body .ph2-n-c{transition:opacity .3s}
+/* cards behind the top one: glass only, slightly fainter, content hidden */
+:root body .ph2-n.is-behind .ph2-n-card{background:rgb(118 118 128 / .2)}
+:root body .ph2-n.is-behind .ph2-n-c{opacity:0}
+:root body .ph2-notes.is-stack{cursor:pointer}
+:root body .ph2-screen>:not(.ph2-wall){position:relative;z-index:1}
+/* wallpaper: iOS-style soft folds of colour (drawn here, not Apple artwork), in the visit's agent colour, drifting slowly */
+:root body .ph2-screen{background:linear-gradient(170deg,color-mix(in srgb,var(--accent) 60%,#fff 10%) 0%,var(--accent-strong) 38%,color-mix(in srgb,var(--accent-strong) 45%,#06070b) 100%)}
+:root body .ph2-wall{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+:root body .ph2-wall::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0 / .08),transparent 30%,transparent 55%,rgb(0 0 0 / .4))}
+:root body .ph2-wall i{position:absolute;border-radius:50%;will-change:transform}
+/* each fold: a huge ellipse with a lit edge and a shaded body, so its rim reads as a curved sheet */
+:root body .ph2-wall i:nth-child(1){width:190cqw;height:150cqw;top:42cqw;left:-60cqw;rotate:-18deg;filter:blur(1.2cqw);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent-strong) 55%,#000) 62%,color-mix(in srgb,var(--accent) 70%,#fff 20%) 97%,transparent 100%);animation:ph2f1 18s ease-in-out infinite alternate}
+:root body .ph2-wall i:nth-child(2){width:180cqw;height:140cqw;top:95cqw;left:-20cqw;rotate:12deg;filter:blur(1.2cqw);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent-strong) 35%,#000) 60%,color-mix(in srgb,var(--accent) 60%,#fff 12%) 97%,transparent 100%);animation:ph2f2 22s ease-in-out infinite alternate}
+:root body .ph2-wall i:nth-child(3){width:170cqw;height:130cqw;top:150cqw;left:-70cqw;rotate:-8deg;filter:blur(1.2cqw);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent-strong) 22%,#000) 60%,color-mix(in srgb,var(--accent-strong) 80%,#fff 10%) 97%,transparent 100%);animation:ph2f1 26s ease-in-out -6s infinite alternate-reverse}
+:root body .ph2-wall i:nth-child(4){width:90cqw;height:90cqw;top:-25cqw;right:-30cqw;filter:blur(10cqw);background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 50%,#fff),transparent);opacity:.55;animation:ph2f2 20s ease-in-out -4s infinite alternate}
+@keyframes ph2f1{to{transform:translate(8cqw,-6cqw) rotate(6deg)}}
+@keyframes ph2f2{to{transform:translate(-10cqw,5cqw) rotate(-5deg)}}
+/* the clock: iOS 27 lock-screen weight, a soft glass sheen over the digits */
+:root body .ph2-clock b{font-weight:700;color:rgb(255 255 255 / .92);text-shadow:0 1px 0 rgb(255 255 255 / .25),0 2px 24px rgb(0 0 0 / .18)}
+:root body .ph2-n-act button{border-radius:var(--pill)}
+:root body .s-jobs :is(.j-stack .m-bot p,.m-card,.j-comp){border-radius:20px}
+:root body .s-jobs .j-field{border-radius:var(--pill)}
+
+@media (max-width:900px){
+  :root body :is(.cr-side,.ac-side){margin:8px 8px 0}
+}
+@media (max-width:760px){
+  :root{--os-win-r:20px}
+  /* home app: sidebar above the chat, lights get their own row */
+  :root body .hero .app{grid-template-columns:minmax(0,1fr);padding-inline-start:0}
+  :root body .hero .app-side{min-width:0}
+  :root body .hero .app-side{margin:8px;padding-block-start:36px}
+  :root body .hero .lights{top:20px;left:20px}
+  :root body :is(.ar-bar,.cr-bar,.ac-bar){flex-wrap:wrap}
+}
+@media (prefers-reduced-transparency:reduce){
+  :root{--os-glass:var(--card);--os-glass-strong:var(--raise)}
+}
+
+/* the stitch belongs to landing surfaces only — never inside a product window or phone screen */
+:root body :is(.app,.ar-pc,.ar-chat,.cr-win,.ac-win,.dm-frame,.j-screen,.ph2-screen) :not(:focus-visible){outline:0}
+/* personal hero: the KURU app icon, as iOS draws it — 38pt on a 440pt screen, corner ≈ 22.5%, the agent's face close up */
+:root body .ph2-app{position:relative;width:7.7cqw;height:7.7cqw;border-radius:22.5%;overflow:hidden;
+  background:var(--agent-avatar) 50% 38%/165% auto no-repeat,var(--accent-strong);box-shadow:inset 0 0 0 .5px rgb(255 255 255 / .25)}
+:root body .ph2-app::after{content:none}
+/* lock-screen quick actions: the same neutral glass */
+:root body .ph2-quick span{background:rgb(118 118 128 / .32);-webkit-backdrop-filter:blur(24px) saturate(1.1);backdrop-filter:blur(24px) saturate(1.1);box-shadow:inset 0 0 0 .5px rgb(255 255 255 / .2)}
+/* the clock: the site's face with Persian digits, at its natural proportions */
+:root body .ph2-clock small{font-size:4.6cqw;font-weight:600}
+:root body .ph2-clock b{display:block;font:600 23cqw/1 var(--latin);letter-spacing:-.01em;margin-block-start:.5cqw}
+/* open list taller than the screen: it fades out under the quick actions, as on the iOS lock screen */
+:root body .ph2-quick{position:relative;z-index:3}
+:root body .ph2-notes:not(.is-stack){-webkit-mask:linear-gradient(#000 calc(100% - 26cqw),transparent calc(100% - 6cqw));mask:linear-gradient(#000 calc(100% - 26cqw),transparent calc(100% - 6cqw))}
+:root body .ph2-screen{overflow:hidden}
+
+/* ── personal hero: the phone in a composition — the agent standing by it, three glass cards of what it already did ── */
+:root body .ph2-vis{isolation:isolate}
+:root body .ph2-fig{position:absolute;z-index:3;inset-block-end:-2%;inset-inline-end:max(-4%,calc(50% - 300px));width:clamp(150px,15vw,220px);height:auto;aspect-ratio:1;
+  background:var(--agent-pose-present,var(--agent-figure)) 50% 100%/contain no-repeat;filter:drop-shadow(var(--halo-drop));pointer-events:none}
+:root body .ph2-float{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;max-width:240px;padding:12px 16px 12px 14px;border-radius:20px;
+  background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);
+  box-shadow:inset 0 0 0 .5px var(--tint-3),var(--halo-sm);animation:ph2bob 7s ease-in-out infinite alternate}
+:root body .ph2-float img{width:36px;height:36px;padding:7px;border-radius:11px;background:#fff;object-fit:contain;flex:none}
+:root body .ph2-float span{display:grid;line-height:1.55}
+:root body .ph2-float small{font-size:var(--t-micro);font-weight:600;color:var(--accent)}
+:root body .ph2-float b{font-size:var(--t-small);font-weight:600;color:var(--fg)}
+/* placed around the phone: each card overlaps the phone's edge by ~28px, never its buttons or clock */
+:root body .ph2-vis{--ph-half:clamp(135px,10.5vw,155px)}
+/* the copy sits on the start side, so one card goes there and two use the free space on the end side, past the phone */
+:root body .ph2-float.is-1{inset-block-start:55%;inset-inline-start:max(0px,calc(50% - var(--ph-half) - 212px))}
+:root body .ph2-float.is-2{inset-block-start:12%;inset-inline-end:calc(50% - var(--ph-half) - 200px);animation-delay:-2.5s}
+:root body .ph2-float.is-3{inset-block-start:44%;inset-block-end:auto;inset-inline-start:auto;inset-inline-end:calc(50% - var(--ph-half) - 220px);animation-delay:-5s}
+@keyframes ph2bob{to{transform:translateY(-10px)}}
+@media (max-width:760px){
+  :root body .ph2-vis{padding-block:16px 40px}
+  :root body .ph2-fig{width:120px;inset-inline-end:-2%;inset-block-end:0}
+  :root body .ph2-float{max-width:180px;padding:10px 12px;gap:10px;border-radius:16px}
+  :root body .ph2-float img{width:30px;height:30px;padding:6px;border-radius:9px}
+  :root body .ph2-float.is-1,:root body .ph2-float.is-2{display:none}
+  :root body .ph2-float.is-3{inset-block-start:auto;inset-block-end:24%;inset-inline-start:auto;inset-inline-end:-2%}
+  :root body .ph2-fig{inset-inline-end:auto;inset-inline-start:-4%}
+}

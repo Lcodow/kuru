@@ -1,0 +1,57 @@
+.s-faq .faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.s-faq .faq-head{position:sticky;top:112px}
+.s-faq h2{margin:0;font-size:var(--t-h2);line-height:1.15;font-weight:700;letter-spacing:-.01em;color:var(--fg)}
+.s-faq .faq-intro{margin:16px 0 0;max-width:32ch;color:var(--muted);font-size:14px;line-height:1.8}
+
+
+.s-faq .faq-list{list-style:none;margin:0;padding:0}
+.s-faq .faq-item{border-bottom:1px solid var(--tint-2);scroll-margin-top:120px}
+.s-faq h3{margin:0;font:inherit}
+.s-faq .faq-item button{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:72px;padding-block:20px;background:none;border:0;color:var(--soft);font:inherit;font-size:16px;font-weight:500;line-height:1.6;text-align:start;cursor:pointer;transition:color .2s}
+.s-faq .faq-item button:hover,.s-faq .faq-item.is-open button{color:var(--fg)}
+.s-faq .faq-item button:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+.s-faq .faq-ic{position:relative;flex:none;width:32px;height:32px;border-radius:50%;background:var(--card);transition:background .2s}
+.s-faq .faq-item button:hover .faq-ic{background:var(--card-2)}
+.s-faq .faq-ic i{position:absolute;inset-inline-start:50%;top:50%;width:12px;height:1.6px;margin:-.8px -6px 0;border-radius:2px;background:currentColor;transition:transform .35s var(--spring)}
+.s-faq .faq-ic i:last-child{transform:rotate(90deg)}
+.s-faq .faq-item.is-open .faq-ic i:first-child{transform:rotate(180deg)}
+.s-faq .faq-item.is-open .faq-ic i:last-child{transform:rotate(180deg)}
+.s-faq .faq-panel{overflow:hidden;height:0}
+.s-faq .faq-item.is-open .faq-panel{height:auto}
+.s-faq .faq-panel p{margin:0;padding-block-end:24px;padding-inline-end:56px;max-width:62ch;color:var(--muted);font-size:14px;line-height:1.9}
+
+@media (max-width:900px){
+  .s-faq .faq-grid{grid-template-columns:1fr;gap:28px}
+  .s-faq .faq-head{position:static}
+  .s-faq .faq-item button{font-size:14px;min-height:64px;padding-block:16px}
+  .s-faq .faq-panel p{padding-inline-end:0;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.s-faq .faq-ic i{transition:none}}
+.s-faq .faq-intro a{color:var(--soft)}
+.s-faq .faq-fig{display:block;width:min(260px,70%);height:auto;margin-block-start:32px;filter:drop-shadow(var(--halo-drop))}
+@media (max-width:900px){.s-faq .faq-fig{display:none}}
+
+/* FAQ v2: you ask, the teammate answers in a chat bubble */
+.s-faq .faq-list{display:grid;gap:10px}
+.s-faq .faq-item{border:0;border-radius:22px;background:var(--card);transition:background .2s}
+.s-faq .faq-item.is-open{background:var(--card)}
+.s-faq .faq-item h3{margin:0}
+.s-faq .faq-item button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:18px 22px;text-align:start;font-size:16px;font-weight:600;color:var(--fg);line-height:1.6}
+.s-faq .faq-ic{flex:none;position:relative;width:32px;height:32px;border-radius:50%;background:var(--raise);transition:background .25s,transform .3s var(--spring)}
+.s-faq .faq-ic i{position:absolute;inset:0;margin:auto;width:12px;height:2px;border-radius:1px;background:currentColor}
+.s-faq .faq-ic i:last-child{transform:rotate(90deg);transition:transform .3s var(--spring)}
+.s-faq .faq-item.is-open .faq-ic{background:var(--accent-strong);color:#fff;transform:rotate(180deg)}
+.s-faq .faq-item.is-open .faq-ic i:last-child{transform:rotate(0)}
+.s-faq .faq-ans{display:flex;align-items:flex-end;gap:10px;padding:0 22px 20px}
+.s-faq .faq-av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--agent-avatar) center/cover no-repeat,var(--raise);box-shadow:0 0 0 3px var(--accent-soft)}
+.s-faq .faq-ans p{margin:0;padding:12px 16px;border-radius:18px 18px 18px 6px;background:var(--raise);color:var(--soft);font-size:15px;line-height:1.95;max-width:62ch}
+.s-faq .faq-item button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:22px}
+.s-faq .faq-head h2{font-size:clamp(28px,3.2vw,40px)}
+.s-faq .faq-item button{padding:14px 20px;font-size:15.5px}.s-faq .faq-list{gap:8px}@media (min-width:901px){.s-faq .faq-head{position:sticky;top:110px;align-self:start}}
+.s-faq .faq-head{position:relative}.s-faq .faq-fig{position:relative;z-index:1}.s-faq .faq-head::after{content:"";position:absolute;z-index:0;width:300px;aspect-ratio:1;inset-inline-start:-20px;bottom:-30px;border-radius:50%;background:radial-gradient(closest-side,var(--glow,color-mix(in srgb,var(--accent) 45%,transparent)),transparent 72%);pointer-events:none}.s-faq .faq-head>*{position:relative;z-index:1}
+.s-faq .faq-head::after{display:none}.s-faq .faq-fig{padding:28px;margin-inline:-28px;box-sizing:content-box;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 50%,transparent),color-mix(in srgb,var(--accent) 18%,transparent) 55%,transparent 75%)}
+.s-faq .faq-fig{padding:56px;margin:0 -56px -56px;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 75%,transparent),color-mix(in srgb,var(--accent) 30%,transparent) 50%,transparent 74%)}
+.s-faq .faq-fig{--halo:#4a9be6;background:radial-gradient(closest-side,color-mix(in srgb,var(--halo) 70%,transparent),color-mix(in srgb,var(--halo) 28%,transparent) 50%,transparent 74%)}
+@media (min-width:901px){.s-faq .faq-head{position:sticky;top:110px;align-self:start}}
+/* phones and tablets: the heading scrolls with the page instead of sitting on the questions */
+@media (max-width:900px){.s-faq .faq-head{position:static}}

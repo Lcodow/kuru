@@ -1,67 +1,60 @@
-# Payload Blank Template
+# KURU web
 
-This template comes configured with the bare minimum to get started on anything you need.
+The KURU (کورو) marketing site: Next.js 16 + Payload CMS 3 (SQLite), in Persian and right-to-left.
 
-## Quick start
+Every page is a Payload `pages` document built from blocks, so all copy, images and demo scripts are edited in the admin. The design rules are in [CLAUDE.md](CLAUDE.md).
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+## Run it locally
 
-## Quick Start - local setup
+```bash
+cp .env.example .env        # set PAYLOAD_SECRET, SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD
+pnpm install
+pnpm seed                   # fills kuru.db with the site content and creates the admin user
+pnpm dev                    # http://localhost:3000
+```
 
-To spin up this template locally, follow these steps:
+The admin panel is at **http://localhost:3000/admin**. Sign in with the `SEED_ADMIN_*` account from `.env`.
 
-### Clone
+> `pnpm seed` **wipes** every page and collection before refilling them. Back up `kuru.db` first if you edited content in the admin.
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+## What the admin controls
 
-### Development
+| Section | What it controls |
+| --- | --- |
+| صفحه‌ها (Pages) | Every page and its sections; SEO text; the **به‌زودی** (coming soon) switch |
+| هم‌تیمی‌ها, Plans, FAQs, Guides, Integrations, AI providers | The shared content the sections read from |
+| Header / Footer / Settings / Labels (globals) | Menu, footer, theme and accent colours, UI strings |
+| Media | Every uploaded image |
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+Saving anything in the admin clears the site cache, so the change appears right away.
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+### Coming-soon pages
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+Each page has a **به‌زودی** group. When **نمایش صفحه‌ی به‌زودی** is ticked, visitors see a coming-soon card instead of the page's sections. The sections are kept, so unticking it brings the full page back. `teams` and `enterprise` ship with it turned on.
 
-#### Docker (Optional)
+## Scripts
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Dev server |
+| `pnpm build` / `pnpm start` | Production build and server (the build reads the database) |
+| `pnpm seed` | Reset the content from `src/seed/` and `seed-assets/` |
+| `pnpm generate:types` | Regenerate `src/payload-types.ts` after a schema change |
+| `pnpm lint` | ESLint |
 
-To do so, follow these steps:
+## Project layout
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+```
+src/
+  app/(frontend)/   site routes, components/blocks (one component per section), styles
+  app/(payload)/    the Payload admin and REST/GraphQL API
+  blocks/           block schemas (the fields of each section)
+  collections/      Payload collections; globals/ for header, footer, settings, labels
+  seed/             the content that `pnpm seed` writes
+public/             fonts, brand files, device frames, character poses
+seed-assets/        images that the seed uploads into Media
+```
 
-## How it works
+## Deploy
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
-
-### Collections
-
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
-
-- #### Users (Authentication)
-
-  Users are auth-enabled collections that have access to the admin panel.
-
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
-
-- #### Media
-
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
-
-### Docker
-
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
-
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
-
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
-
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+`kuru.db` and `media/` are not in git: they are the live content. On a server, keep them on a persistent disk (the Dockerfile expects them in `/data` and `/app/media`), and run `pnpm seed` once on a fresh database.
