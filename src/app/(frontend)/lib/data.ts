@@ -46,13 +46,6 @@ export const getPage = unstable_cache(async (slug: string) => {
 
 export const getHome = () => getPage('home')
 
-/** Every page slug except home, for static generation. */
-export const getPageSlugs = cached('page-slugs', async () => {
-  const payload = await getCms()
-  const { docs } = await payload.find({ collection: 'pages', limit: 200, depth: 0 })
-  return docs.map((d) => String(d.slug)).filter((s) => s && s !== 'home')
-})
-
 export type Home = Awaited<ReturnType<typeof getHome>>
 
 /** Plain, serialisable bot shape for client components. */

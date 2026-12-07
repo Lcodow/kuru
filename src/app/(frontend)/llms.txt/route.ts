@@ -1,7 +1,7 @@
 import { getCms, getHome } from '../lib/data'
 import { url, getGuideDocs } from '../lib/seo'
 
-export const revalidate = 3600
+export const dynamic = 'force-dynamic'
 
 /** llms.txt (llmstxt.org): a plain summary AI assistants read to describe KURU correctly. Built from Payload. */
 export async function GET() {

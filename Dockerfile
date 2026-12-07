@@ -11,11 +11,9 @@ FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-# the build reads the CMS, so it needs a database: pass DATABASE_URL / PAYLOAD_SECRET as build args
-ARG DATABASE_URL=file:/data/kuru.db
-ARG PAYLOAD_SECRET
-ENV DATABASE_URL=$DATABASE_URL PAYLOAD_SECRET=$PAYLOAD_SECRET
-RUN pnpm build
+# pages render at request time from the CMS in the /data volume, so the build never reads the database;
+# the placeholder only lets Payload load. Set the real PAYLOAD_SECRET and DATABASE_URL as runtime env.
+RUN DATABASE_URL=file:/tmp/build.db PAYLOAD_SECRET=build-only-placeholder pnpm build
 
 FROM base AS runner
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000

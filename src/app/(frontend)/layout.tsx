@@ -21,7 +21,7 @@ export const viewport = {
     { media: '(prefers-color-scheme: light)', color: '#f4f5f7' },
   ],
 }
-export const revalidate = 3600
+export const dynamic = 'force-dynamic'
 
 /** Runs before paint: saved choice → admin default → device preference. */
 const themeScript = (fallback: string, agents: number) =>

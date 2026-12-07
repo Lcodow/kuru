@@ -3,7 +3,7 @@ import { getPage } from '../../lib/data'
 import RenderBlocks from '../../components/RenderBlocks'
 import ComingSoon from '../../components/ComingSoon'
 
-export { generateStaticParams, generateMetadata } from '../../(desktop)/[slug]/page'
+export { generateMetadata } from '../../(desktop)/[slug]/page'
 
 type P = { params: Promise<{ slug: string }> }
 

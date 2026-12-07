@@ -1,13 +1,9 @@
 import { notFound, permanentRedirect } from 'next/navigation'
-import { getPage, getPageSlugs } from '../../lib/data'
+import { getPage } from '../../lib/data'
 import RenderBlocks from '../../components/RenderBlocks'
 import ComingSoon from '../../components/ComingSoon'
 
 type P = { params: Promise<{ slug: string }> }
-
-export async function generateStaticParams() {
-  return (await getPageSlugs()).map((slug) => ({ slug }))
-}
 
 export async function generateMetadata({ params }: P) {
   const { slug } = await params

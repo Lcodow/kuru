@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { getCms } from './lib/data'
 import { url, getGuideDocs } from './lib/seo'
 
-export const revalidate = 3600
+export const dynamic = 'force-dynamic'
 
 /** Every CMS page and guide; phones and desktops share these URLs. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
