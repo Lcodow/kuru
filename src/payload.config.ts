@@ -3,6 +3,10 @@ import { mcpPlugin } from '@payloadcms/plugin-mcp'
 import { buildConfig } from 'payload'
 import { baseConfig } from './payload.base'
 
+// A DATABASE_URL without a database name (mongodb://host:27017/?authSource=admin) would silently use MongoDB's empty `test` database.
+const dbUrl = process.env.DATABASE_URL || 'mongodb://127.0.0.1:27017/kuru'
+const hasDbName = /^mongodb(\+srv)?:\/\/[^/]+\/[^/?]+/.test(dbUrl)
+
 export default buildConfig({
   ...baseConfig,
   collections: [...baseConfig.collections],
@@ -30,8 +34,8 @@ export default buildConfig({
     }),
   ],
   db: mongooseAdapter({
-    url: process.env.DATABASE_URL || 'mongodb://127.0.0.1:27017/kuru',
+    url: dbUrl,
     // an unreachable database must fail within seconds with a clear error, not hang for 30s
-    connectOptions: { serverSelectionTimeoutMS: 8000 },
+    connectOptions: { serverSelectionTimeoutMS: 8000, ...(hasDbName ? {} : { dbName: process.env.DATABASE_NAME || 'kuru' }) },
   }),
 })
