@@ -19,4 +19,4 @@ export const CHAR: Record<string, { name: string; color: string }> = {
 export const colorOf = (file: string) => CHAR[file.replace(/^.*\//, '').replace(/\.webp$/, '')]?.color
 
 /** Every sign-up, log-in and "start" button points to the web app. */
-export const APP_URL = 'https://app.kuru-bot.com'
+export const APP_URL = 'https://app.kuru-bot.ir'

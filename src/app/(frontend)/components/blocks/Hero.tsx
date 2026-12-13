@@ -55,7 +55,7 @@ export default function Hero({ block, ctx }: SectionProps) {
         </h1>
         {block.text && <p className="hero-lead">{block.text}</p>}
         <div className="hero-ctas">
-          {block.primary?.label && <DeviceButton label={block.primary.label} href={block.primary.href || 'https://app.kuru-bot.com'} />}
+          {block.primary?.label && <DeviceButton label={block.primary.label} href={block.primary.href || 'https://app.kuru-bot.ir'} />}
           {block.secondary?.label && <a className="btn btn-dark btn-lg" href={block.secondary.href || '#pricing'}>{block.secondary.label}</a>}
         </div>
         {block.note && <p className="hero-note">{block.note}</p>}

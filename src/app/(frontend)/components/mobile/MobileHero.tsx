@@ -77,7 +77,7 @@ export default function MobileHero({ block, ctx }: SectionProps) {
   const time = now ? new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit', hour12: false }).format(now) : ' '
   const date = now ? new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long' }).format(now) : ' '
   const label = block.primary?.label || ''
-  const href = block.primary?.href || 'https://app.kuru-bot.com'
+  const href = block.primary?.href || 'https://app.kuru-bot.ir'
   const shown = bots.slice(0, count).reverse()
 
   return (
