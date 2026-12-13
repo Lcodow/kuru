@@ -20,7 +20,7 @@ export const Plans: CollectionConfig = {
     { name: 'priceNote', label: 'متن به‌جای قیمت', type: 'text' },
     { name: 'billing', label: 'خط زیر قیمت', type: 'text', defaultValue: 'پرداخت ماهانه' },
     { name: 'cta', label: 'متن دکمه', type: 'text', required: true },
-    { name: 'ctaHref', label: 'لینک دکمه', type: 'text', defaultValue: '#download' },
+    { name: 'ctaHref', label: 'لینک دکمه', type: 'text', defaultValue: 'https://app.kuru-bot.com' },
     { name: 'includesLabel', label: 'عنوان فهرست', type: 'text', defaultValue: 'شامل:' },
     { name: 'features', label: 'ویژگی‌ها', type: 'array', fields: [{ name: 'text', label: 'متن', type: 'text', required: true }] },
   ],

@@ -1,4 +1,4 @@
-import { CHAR } from './palette'
+import { CHAR, APP_URL } from './palette'
 import type { SeedCtx } from './types'
 import { COMPANY, PRIVACY, TERMS } from './legal'
 
@@ -30,7 +30,7 @@ export async function seedPages({ payload, media, rich }: SeedCtx) {
         { blockType: 'personalHero', eyebrow: 'دستیار شخصی هوش مصنوعی',
           heading: 'تو زندگی کن،\nکارها با کورو.',
           text: 'قبض، ایمیل، فاکتور، بلیت و یادآوری‌ها را به دستیاری بسپار که کامپیوتر خودش را دارد و یادش می‌ماند تو چطور کار می‌کنی. فقط وقتی تصمیم با توست، سراغت می‌آید.',
-          primary: L('دانلود کورو', '/#download'), secondary: L('روزت را ببین', '#day'),
+          primary: L('دانلود کورو', APP_URL), secondary: L('روزت را ببین', '#day'),
           note: 'در تلگرام، گوشی، وب و دسکتاپ؛ با یک حساب.',
           clock: '۰۷:۳۰', date: 'شنبه، ۸ آذر',
           notes: [
@@ -284,7 +284,7 @@ export async function seedPages({ payload, media, rich }: SeedCtx) {
           { title: 'داده‌ات مال خودت', text: 'نمی‌فروشیم، بدون اجازه برای آموزش مدل استفاده نمی‌کنیم و هر وقت بخواهی همه‌اش را پاک می‌کنی.', character: '11-teacher' },
           { title: 'ساخته برای فارسی', text: 'از تقویم شمسی و ریال تا سایت‌ها و اپ‌هایی که در ایران هر روز به کار می‌روند.', character: '12-writer' },
         ] },
-        cta('با کورو کار را شروع کن', 'یک هم‌تیمی بساز و اولین کارت را امروز به او بسپار.', ['دانلود کورو', '/#download'], ['تماس با ما', '/contact']),
+        cta('با کورو کار را شروع کن', 'یک هم‌تیمی بساز و اولین کارت را امروز به او بسپار.', ['دانلود کورو', APP_URL], ['تماس با ما', '/contact']),
       ],
     },
     {

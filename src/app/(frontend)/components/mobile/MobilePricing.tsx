@@ -24,7 +24,7 @@ export default function MobilePricing({ block: b, ctx }: SectionProps) {
   const plans = (ctx.plans as unknown as Raw[]).map((p) => ({
     id: String(p.id), name: String(p.name || ''), audience: (p.audience as Aud) || 'personal',
     price: p.price == null ? null : Number(p.price), priceNote: String(p.priceNote || ''),
-    cta: String(p.cta || ''), ctaHref: String(p.ctaHref || '#download'), includesLabel: String(p.includesLabel || ''),
+    cta: String(p.cta || ''), ctaHref: String(p.ctaHref || 'https://app.kuru-bot.com'), includesLabel: String(p.includesLabel || ''),
     features: (p.features || []).map((f) => f.text),
   }))
   const tabsLb: Record<Aud, string> = { personal: String(b.tabPersonal || 'شخصی'), team: String(b.tabTeam || 'تیم'), enterprise: String(b.tabEnterprise || 'سازمان') }

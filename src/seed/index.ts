@@ -1,4 +1,4 @@
-import { CHAR } from './palette'
+import { CHAR, APP_URL } from './palette'
 /**
  * Fills the database with KURU's Persian content.  Run: pnpm seed
  * Wipes pages and every content collection, then runs the 10 section seeds in page order.
@@ -87,7 +87,7 @@ await seedPages(ctx)
 const btn = (label: string, href: string) => ({ label, href })
 await payload.updateGlobal({
   slug: 'header',
-  data: { links: [btn('صفحه‌ی اصلی', '/'), btn('شخصی', '/personal'), btn('تیم‌ها', '/teams'), btn('سازمانی', '/enterprise'), btn('قیمت‌ها', '/#pricing'), btn('راهنماها', '/guides')], login: btn('ورود', '/#download'), signup: btn('ثبت‌نام', '/#download') },
+  data: { links: [btn('صفحه‌ی اصلی', '/'), btn('شخصی', '/personal'), btn('تیم‌ها', '/teams'), btn('سازمانی', '/enterprise'), btn('قیمت‌ها', '/#pricing'), btn('راهنماها', '/guides')], login: btn('ورود', APP_URL), signup: btn('ثبت‌نام', APP_URL) },
 })
 
 const agents: [string, string, string][] = Object.entries(CHAR).map(([f, c]) => [c.name, c.color, f])

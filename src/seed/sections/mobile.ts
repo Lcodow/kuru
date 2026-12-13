@@ -1,4 +1,5 @@
 import type { SectionSeed } from '../types'
+import { APP_URL } from '../palette'
 
 /** Phone-only home sections (blocks/mobile.ts). Desktop never renders them. */
 export const mobileAsk: SectionSeed = async () => ({
@@ -39,7 +40,7 @@ export const mobileInstall: SectionSeed = async () => ({
   places: [{ text: 'تلگرام.' }, { text: 'اپ موبایل.' }, { text: 'وب.' }, { text: 'دسکتاپ.' }],
   cta: 'دانلود کورو',
   sheetTitle: 'کورو را روی گوشی‌ات بیاور',
-  store: 'دانلود کورو | نسخه‌ی {device}', storeHref: '#download',
+  store: 'دانلود کورو | نسخه‌ی {device}', storeHref: APP_URL,
   install: 'افزودن به صفحه‌ی اصلی',
   iosHint: 'در سافاری دکمه‌ی اشتراک را بزن و «Add to Home Screen» را انتخاب کن.',
   share: 'معرفی به یک دوست',

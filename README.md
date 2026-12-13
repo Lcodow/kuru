@@ -59,3 +59,10 @@ seed-assets/        images that the seed uploads into Media
 ## Deploy
 
 The MongoDB database and `media/` are not in git: they are the live content. On a server, point `DATABASE_URL` at a persistent MongoDB and keep `media/` on a persistent disk (`/app/media`). Run `pnpm seed` once on a fresh database, or copy existing SQLite content with `pnpm export:sqlite && pnpm migrate:mongo`.
+
+## Controlling the site from an AI agent (MCP)
+
+The site exposes an MCP server at `/api/mcp` (Payload MCP plugin). It reads and edits pages, teammates, plans, FAQs, guides, integrations, AI providers, the header, footer, settings and labels.
+
+1. Sign in to `/admin` → **MCP → API Keys** → create a key and tick what the agent may do (find / create / update / delete per collection).
+2. Add it to your agent, e.g. Claude Code: `claude mcp add --transport http kuru https://<your-domain>/api/mcp --header "Authorization: Bearer <API_KEY>"`

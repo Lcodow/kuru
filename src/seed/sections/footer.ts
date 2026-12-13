@@ -1,4 +1,5 @@
 import type { SectionSeed } from '../types'
+import { APP_URL } from '../palette'
 
 const L = (label: string, href: string) => ({ label, href })
 
@@ -20,7 +21,7 @@ const seed: SectionSeed = async ({ payload, media }) => {
       },
       logoAlt: 'کورو',
       columns: [
-        { title: 'محصول', links: [L('امکانات', '/#features'), L('هم‌تیمی‌ها', '/#jobs'), L('قیمت‌ها', '/#pricing'), L('دانلود', '/#download')] },
+        { title: 'محصول', links: [L('امکانات', '/#features'), L('هم‌تیمی‌ها', '/#jobs'), L('قیمت‌ها', '/#pricing'), L('دانلود', APP_URL)] },
         { title: 'برای چه کسی', links: [L('شخصی', '/personal'), L('تیم‌ها', '/teams'), L('سازمانی', '/enterprise'), L('راهنماها', '/guides')] },
         { title: 'کورو', links: [L('درباره‌ی ما', '/about'), L('تماس با ما', '/contact'), L('سؤالات پرتکرار', '/#faq'), L('حریم خصوصی', '/privacy'), L('شرایط استفاده', '/terms')] },
       ],

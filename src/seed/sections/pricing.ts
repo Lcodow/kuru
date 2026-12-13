@@ -1,4 +1,5 @@
 import type { SectionSeed } from '../types'
+import { APP_URL } from '../palette'
 
 const apps: [string, string, string][] = [
   ['slack', 'Slack', 'پیام‌رسان'], ['gmail', 'Gmail', 'ایمیل'], ['google-calendar', 'Google Calendar', 'تقویم'],
@@ -67,7 +68,7 @@ const seed: SectionSeed = async ({ payload, media }) => {
       text: 'پلن‌های تیمی و سازمانی کورو را با قیمتی مناسب و خدماتی حرفه‌ای و درخور کارت آماده می‌کنیم. برای این‌که اولین نفر باخبر شوی، با ما در تماس باش.',
       label: 'با ما در تماس باش', href: '/contact?topic=فروش سازمانی' },
     unit: 'میلیون تومان / ماه',
-    bar: { figure: await media('k4.webp', ''), text: 'از قبل اشتراک تیمی یا سازمانی داری؟', muted: 'کورو در پلن تو هست.', label: 'ورود با حساب تیمی', href: '/#download' },
+    bar: { figure: await media('k4.webp', ''), text: 'از قبل اشتراک تیمی یا سازمانی داری؟', muted: 'کورو در پلن تو هست.', label: 'ورود با حساب تیمی', href: APP_URL },
   }
 }
 export default seed
