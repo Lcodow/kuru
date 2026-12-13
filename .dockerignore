@@ -1,0 +1,22 @@
+# secrets: runtime env comes from the host, never from the image
+.env
+.env.*
+!.env.example
+
+# old SQLite files and the one-off migration dump
+kuru.db*
+scripts/sqlite-dump.json
+
+# rebuilt inside the image
+node_modules
+.next
+
+# tooling and history
+.git
+.github
+.claude
+.impeccable
+.vscode
+graphify-out
+.DS_Store
+*.tsbuildinfo
