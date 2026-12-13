@@ -37,6 +37,10 @@ export const getPage = unstable_cache(async (slug: string) => {
     payload.find({ collection: 'integrations', ...q }),
     payload.find({ collection: 'ai-providers', ...q }),
   ])
+  // An empty CMS means DATABASE_URL points at the wrong (or an unseeded) database. Fail loudly instead of answering 404.
+  if (!pages.docs[0] && !(await payload.count({ collection: 'pages' })).totalDocs) {
+    throw new Error('CMS is empty: the database has no pages. Check DATABASE_URL (database name, e.g. /kuru) or run the content migration/seed.')
+  }
   return {
     page: pages.docs[0],
     bots: bots.docs, plans: plans.docs, faqs: faqs.docs, guides: guides.docs,

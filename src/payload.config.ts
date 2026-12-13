@@ -31,5 +31,7 @@ export default buildConfig({
   ],
   db: mongooseAdapter({
     url: process.env.DATABASE_URL || 'mongodb://127.0.0.1:27017/kuru',
+    // an unreachable database must fail within seconds with a clear error, not hang for 30s
+    connectOptions: { serverSelectionTimeoutMS: 8000 },
   }),
 })
