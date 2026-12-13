@@ -100,7 +100,7 @@ export interface Config {
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: number;
+    defaultIDType: string;
   };
   fallbackLocale: null;
   globals: {
@@ -148,7 +148,7 @@ export interface UserAuthOperations {
  * via the `definition` "pages".
  */
 export interface Page {
-  id: number;
+  id: string;
   title: string;
   slug: string;
   description?: string | null;
@@ -198,7 +198,7 @@ export interface Page {
             device?: ('all' | 'desktop' | 'mobile') | null;
             heading?: string | null;
             text?: string | null;
-            figure?: (number | null) | Media;
+            figure?: (string | null) | Media;
             figureAlt?: string | null;
             bubble?: string | null;
             id?: string | null;
@@ -257,7 +257,7 @@ export interface Page {
                    */
                   lines?: string | null;
                   people?: string | null;
-                  images?: (number | Media)[] | null;
+                  images?: (string | Media)[] | null;
                   id?: string | null;
                 }[]
               | null;
@@ -285,7 +285,7 @@ export interface Page {
           }
         | {
             device?: ('all' | 'desktop' | 'mobile') | null;
-            voiceAvatar?: (number | null) | Media;
+            voiceAvatar?: (string | null) | Media;
             voiceLabel?: string | null;
             listeningText?: string | null;
             appsHeading?: string | null;
@@ -326,7 +326,7 @@ export interface Page {
               href?: string | null;
             };
             bar?: {
-              figure?: (number | null) | Media;
+              figure?: (string | null) | Media;
               text?: string | null;
               muted?: string | null;
               label?: string | null;
@@ -387,7 +387,7 @@ export interface Page {
             device?: ('all' | 'desktop' | 'mobile') | null;
             heading?: string | null;
             intro?: string | null;
-            figure?: (number | null) | Media;
+            figure?: (string | null) | Media;
             contactLabel?: string | null;
             contactHref?: string | null;
             id?: string | null;
@@ -410,7 +410,7 @@ export interface Page {
             people?:
               | {
                   name: string;
-                  photo: number | Media;
+                  photo: string | Media;
                   id?: string | null;
                 }[]
               | null;
@@ -472,14 +472,14 @@ export interface Page {
                     status?: ('done' | 'wait' | 'next') | null;
                     text: string;
                     time?: string | null;
-                    tool?: (number | null) | Media;
+                    tool?: (string | null) | Media;
                     id?: string | null;
                   }[]
                 | null;
               approve?: string | null;
               review?: string | null;
             };
-            image?: (number | null) | Media;
+            image?: (string | null) | Media;
             updated?: string | null;
             id?: string | null;
             blockName?: string | null;
@@ -494,7 +494,7 @@ export interface Page {
               | {
                   title: string;
                   text?: string | null;
-                  icon?: (number | null) | Media;
+                  icon?: (string | null) | Media;
                   character?:
                     | (
                         | '01-artist'
@@ -617,12 +617,12 @@ export interface Page {
                   label: string;
                   who?: string | null;
                   tint?: string | null;
-                  avatar?: (number | null) | Media;
+                  avatar?: (string | null) | Media;
                   items?:
                     | {
                         ask: string;
                         result: string;
-                        tool?: (number | null) | Media;
+                        tool?: (string | null) | Media;
                         id?: string | null;
                       }[]
                     | null;
@@ -677,7 +677,7 @@ export interface Page {
                   resultLines?: string | null;
                   memory?: string | null;
                   schedule?: string | null;
-                  tool?: (number | null) | Media;
+                  tool?: (string | null) | Media;
                   id?: string | null;
                 }[]
               | null;
@@ -775,7 +775,7 @@ export interface Page {
               | {
                   title: string;
                   text: string;
-                  tool?: (number | null) | Media;
+                  tool?: (string | null) | Media;
                   id?: string | null;
                 }[]
               | null;
@@ -788,7 +788,7 @@ export interface Page {
             anchor?: string | null;
             heading?: string | null;
             text?: string | null;
-            youPhoto?: (number | null) | Media;
+            youPhoto?: (string | null) | Media;
             items?:
               | {
                   time: string;
@@ -796,7 +796,7 @@ export interface Page {
                   night?: boolean | null;
                   title: string;
                   text?: string | null;
-                  tool?: (number | null) | Media;
+                  tool?: (string | null) | Media;
                   id?: string | null;
                 }[]
               | null;
@@ -833,7 +833,7 @@ export interface Page {
                               | '15-explorer'
                             )
                           | null;
-                        avatar?: (number | null) | Media;
+                        avatar?: (string | null) | Media;
                         tint?: string | null;
                         action: string;
                         id?: string | null;
@@ -860,7 +860,7 @@ export interface Page {
                   before: string;
                   after: string;
                   agent?: string | null;
-                  avatar?: (number | null) | Media;
+                  avatar?: (string | null) | Media;
                   tint?: string | null;
                   id?: string | null;
                 }[]
@@ -976,7 +976,7 @@ export interface Page {
             members?:
               | {
                   name: string;
-                  avatar?: (number | null) | Media;
+                  avatar?: (string | null) | Media;
                   tint?: string | null;
                   used?: number | null;
                   cap?: number | null;
@@ -996,7 +996,7 @@ export interface Page {
             people?:
               | {
                   name: string;
-                  photo: number | Media;
+                  photo: string | Media;
                   id?: string | null;
                 }[]
               | null;
@@ -1034,7 +1034,7 @@ export interface Page {
             people?:
               | {
                   name: string;
-                  photo: number | Media;
+                  photo: string | Media;
                   id?: string | null;
                 }[]
               | null;
@@ -1087,7 +1087,7 @@ export interface Page {
             people?:
               | {
                   name: string;
-                  photo: number | Media;
+                  photo: string | Media;
                   id?: string | null;
                 }[]
               | null;
@@ -1146,7 +1146,7 @@ export interface Page {
               | {
                   name: string;
                   role?: string | null;
-                  photo?: (number | null) | Media;
+                  photo?: (string | null) | Media;
                   id?: string | null;
                 }[]
               | null;
@@ -1252,7 +1252,7 @@ export interface Page {
  * via the `definition` "media".
  */
 export interface Media {
-  id: number;
+  id: string;
   alt?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -1271,12 +1271,12 @@ export interface Media {
  * via the `definition` "bots".
  */
 export interface Bot {
-  id: number;
+  id: string;
   name: string;
   role?: string | null;
   order?: number | null;
-  avatar: number | Media;
-  figure?: (number | null) | Media;
+  avatar: string | Media;
+  figure?: (string | null) | Media;
   tint?: string | null;
   status?: string | null;
   inHero?: boolean | null;
@@ -1302,7 +1302,7 @@ export interface Bot {
  * via the `definition` "plans".
  */
 export interface Plan {
-  id: number;
+  id: string;
   name: string;
   audience: 'personal' | 'team' | 'enterprise';
   order?: number | null;
@@ -1329,7 +1329,7 @@ export interface Plan {
  * via the `definition` "faqs".
  */
 export interface Faq {
-  id: number;
+  id: string;
   question: string;
   answer: string;
   order?: number | null;
@@ -1341,13 +1341,13 @@ export interface Faq {
  * via the `definition` "guides".
  */
 export interface Guide {
-  id: number;
+  id: string;
   title: string;
   slug: string;
   audience?: string | null;
   color?: string | null;
-  closeup?: (number | null) | Media;
-  figure?: (number | null) | Media;
+  closeup?: (string | null) | Media;
+  figure?: (string | null) | Media;
   summary?: string | null;
   day?:
     | {
@@ -1380,10 +1380,10 @@ export interface Guide {
  * via the `definition` "integrations".
  */
 export interface Integration {
-  id: number;
+  id: string;
   name: string;
   category?: string | null;
-  logo: number | Media;
+  logo: string | Media;
   inStrip?: boolean | null;
   order?: number | null;
   updatedAt: string;
@@ -1394,9 +1394,9 @@ export interface Integration {
  * via the `definition` "ai-providers".
  */
 export interface AiProvider {
-  id: number;
+  id: string;
   name: string;
-  logo?: (number | null) | Media;
+  logo?: (string | null) | Media;
   mono?: boolean | null;
   order?: number | null;
   updatedAt: string;
@@ -1407,7 +1407,7 @@ export interface AiProvider {
  * via the `definition` "messages".
  */
 export interface Message {
-  id: number;
+  id: string;
   name: string;
   email: string;
   company?: string | null;
@@ -1422,7 +1422,7 @@ export interface Message {
  * via the `definition` "users".
  */
 export interface User {
-  id: number;
+  id: string;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -1448,7 +1448,7 @@ export interface User {
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: number;
+  id: string;
   key: string;
   data:
     | {
@@ -1465,52 +1465,52 @@ export interface PayloadKv {
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: number;
+  id: string;
   document?:
     | ({
         relationTo: 'pages';
-        value: number | Page;
+        value: string | Page;
       } | null)
     | ({
         relationTo: 'bots';
-        value: number | Bot;
+        value: string | Bot;
       } | null)
     | ({
         relationTo: 'plans';
-        value: number | Plan;
+        value: string | Plan;
       } | null)
     | ({
         relationTo: 'faqs';
-        value: number | Faq;
+        value: string | Faq;
       } | null)
     | ({
         relationTo: 'guides';
-        value: number | Guide;
+        value: string | Guide;
       } | null)
     | ({
         relationTo: 'integrations';
-        value: number | Integration;
+        value: string | Integration;
       } | null)
     | ({
         relationTo: 'ai-providers';
-        value: number | AiProvider;
+        value: string | AiProvider;
       } | null)
     | ({
         relationTo: 'media';
-        value: number | Media;
+        value: string | Media;
       } | null)
     | ({
         relationTo: 'messages';
-        value: number | Message;
+        value: string | Message;
       } | null)
     | ({
         relationTo: 'users';
-        value: number | User;
+        value: string | User;
       } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
-    value: number | User;
+    value: string | User;
   };
   updatedAt: string;
   createdAt: string;
@@ -1520,10 +1520,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: number;
+  id: string;
   user: {
     relationTo: 'users';
-    value: number | User;
+    value: string | User;
   };
   key?: string | null;
   value?:
@@ -1543,7 +1543,7 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: number;
+  id: string;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
@@ -2827,7 +2827,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  * via the `definition` "header".
  */
 export interface Header {
-  id: number;
+  id: string;
   links?:
     | {
         label: string;
@@ -2853,12 +2853,12 @@ export interface Header {
  * via the `definition` "footer".
  */
 export interface Footer {
-  id: number;
+  id: string;
   cta?: {
     show?: boolean | null;
     avatars?:
       | {
-          image: number | Media;
+          image: string | Media;
           role?: string | null;
           id?: string | null;
         }[]
@@ -2908,7 +2908,7 @@ export interface Footer {
  * via the `definition` "settings".
  */
 export interface Setting {
-  id: number;
+  id: string;
   /**
    * بازدیدکننده می‌تواند با دکمه‌ی بالای صفحه تم را عوض کند؛ انتخابش در مرورگرش ذخیره می‌شود.
    */
@@ -2920,8 +2920,8 @@ export interface Setting {
     | {
         name: string;
         color: string;
-        avatar: number | Media;
-        figure: number | Media;
+        avatar: string | Media;
+        figure: string | Media;
         id?: string | null;
       }[]
     | null;
@@ -2954,7 +2954,7 @@ export interface Setting {
  * via the `definition` "labels".
  */
 export interface Label {
-  id: number;
+  id: string;
   mobile?: {
     now?: string | null;
     vaultNote?: string | null;

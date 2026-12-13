@@ -61,3 +61,4 @@ node_modules/
 
 # design tooling output
 /.impeccable/
+scripts/sqlite-dump.json

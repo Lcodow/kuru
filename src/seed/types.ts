@@ -4,7 +4,7 @@ import type { Payload } from 'payload'
 export type SeedCtx = {
   payload: Payload
   /** Upload a file from /seed-assets (path relative to it) once; returns the media id. */
-  media: (file: string, alt?: string) => Promise<number>
+  media: (file: string, alt?: string) => Promise<string>
   /** Lexical rich-text value from plain paragraphs (RTL). */
   rich: (...paragraphs: string[]) => unknown
 }

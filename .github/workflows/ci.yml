@@ -27,7 +27,10 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # a throwaway local database, built from the seed (kuru.db is not in git)
+      # throwaway MongoDB for the seed and build
+      - run: docker run -d --name mongo -p 27017:27017 mongo:8
+
+      # a throwaway database, built from the seed
       - name: Prepare env and content
         run: |
           cp .env.example .env

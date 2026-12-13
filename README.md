@@ -1,21 +1,22 @@
 # KURU web
 
-The KURU (کورو) marketing site: Next.js 16 + Payload CMS 3 (SQLite), in Persian and right-to-left.
+The KURU (کورو) marketing site: Next.js 16 + Payload CMS 3 (MongoDB), in Persian and right-to-left.
 
 Every page is a Payload `pages` document built from blocks, so all copy, images and demo scripts are edited in the admin. The design rules are in [CLAUDE.md](CLAUDE.md).
 
 ## Run it locally
 
 ```bash
-cp .env.example .env        # set PAYLOAD_SECRET, SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD
+docker run -d --name kuru-mongo -p 127.0.0.1:27017:27017 -v kuru-mongo-data:/data/db mongo:8
+cp .env.example .env        # set DATABASE_URL (MongoDB), PAYLOAD_SECRET, SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD
 pnpm install
-pnpm seed                   # fills kuru.db with the site content and creates the admin user
+pnpm seed                   # fills MongoDB with the site content and creates the admin user
 pnpm dev                    # http://localhost:3000
 ```
 
 The admin panel is at **http://localhost:3000/admin**. Sign in with the `SEED_ADMIN_*` account from `.env`.
 
-> `pnpm seed` **wipes** every page and collection before refilling them. Back up `kuru.db` first if you edited content in the admin.
+> `pnpm seed` **wipes** every page and collection before refilling them. Back up the database first (`mongodump`) if you edited content in the admin.
 
 ## What the admin controls
 
@@ -57,4 +58,4 @@ seed-assets/        images that the seed uploads into Media
 
 ## Deploy
 
-`kuru.db` and `media/` are not in git: they are the live content. On a server, keep them on a persistent disk (the Dockerfile expects them in `/data` and `/app/media`), and run `pnpm seed` once on a fresh database.
+The MongoDB database and `media/` are not in git: they are the live content. On a server, point `DATABASE_URL` at a persistent MongoDB and keep `media/` on a persistent disk (`/app/media`). Run `pnpm seed` once on a fresh database, or copy existing SQLite content with `pnpm export:sqlite && pnpm migrate:mongo`.

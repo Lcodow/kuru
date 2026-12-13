@@ -20,7 +20,7 @@ for (const c of ['pages', 'bots', 'plans', 'faqs', 'guides', 'integrations', 'ai
   await payload.delete({ collection: c, where: { id: { exists: true } } })
 }
 
-const cache = new Map<string, number>()
+const cache = new Map<string, string>()
 const ctx: SeedCtx = {
   payload,
   media: async (file, alt = '') => {
@@ -30,8 +30,8 @@ const ctx: SeedCtx = {
     const name = file.replace(/\//g, '-')
     const mimetype = name.endsWith('.svg') ? 'image/svg+xml' : name.endsWith('.png') ? 'image/png' : name.endsWith('.jpg') ? 'image/jpeg' : 'image/webp'
     const doc = await payload.create({ collection: 'media', data: { alt }, file: { data, name, mimetype, size: data.length } })
-    cache.set(file, doc.id as number)
-    return doc.id as number
+    cache.set(file, doc.id as string)
+    return doc.id as string
   },
   // Plain strings → Lexical. "## x" = heading, "- x" = bullet (consecutive bullets form one list).
   rich: (...paragraphs) => {
