@@ -14,7 +14,6 @@ export const metadata = {
   title: 'کورو — تیم هوش مصنوعی‌ای که کار را تا آخر می‌برد',
   description: 'هم‌تیمی‌های هوش مصنوعی که به خاطر می‌سپارند، با ابزارها کار می‌کنند و کار را تا آخر انجام می‌دهند.',
   icons: { icon: '/brand/icon.png' },
-  other: { enamad: '61870077' },
   openGraph: { title: 'کورو', url: 'https://kurubot.ir', siteName: 'کورو', description: 'تیم هوش مصنوعی‌ای که کار را تا آخر می‌برد.', images: ['/brand/share.png'] },
 }
 export const viewport = {
@@ -38,6 +37,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="fa" dir="rtl" data-theme={fallback === 'light' ? 'light' : 'dark'} data-agent="0" suppressHydrationWarning>
       <head>
+        <meta name="enamad" content="61870077" />
         <script dangerouslySetInnerHTML={{ __html: themeScript(fallback, accents.length) }} />
         {accents.length > 0 && <style dangerouslySetInnerHTML={{ __html: accentCss(accents) }} />}
         <link rel="preload" href="/fonts/yekan-regular.ttf" as="font" type="font/ttf" crossOrigin="" />
