@@ -34,11 +34,11 @@ const seed: SectionSeed = async ({ payload, media }) => {
       ...inc('همه‌چیز در تیم کوچک، به‌علاوه:', 'تأیید کارهای حساس توسط مدیر', 'گزارش مصرف هر نفر') },
     { name: 'تیم بزرگ', audience: 'team', price: team(50), billing: 'پرداخت ماهانه · ۵۰ نفر', cta: 'شروع با تیم',
       ...inc('همه‌چیز در تیم، به‌علاوه:', 'چند فضای کاری', 'راه‌اندازی همراه تیم ما') },
-    { name: 'سازمان', audience: 'enterprise', price: ent(75), billing: 'پرداخت ماهانه · ۷۵ نفر', cta: 'تماس با فروش', ctaHref: 'mailto:sales@kurubot.ir',
+    { name: 'سازمان', audience: 'enterprise', price: ent(75), billing: 'پرداخت ماهانه · ۷۵ نفر', cta: 'تماس با فروش', ctaHref: 'mailto:sales@kuru-bot.ir',
       ...inc('شامل:', '۴٫۵ میلیون اعتبار مدل برای هر نفر', 'ورود یکپارچه (SSO) و گزارش فعالیت', 'نگهداری داده طبق سیاست سازمان') },
-    { name: 'سازمان بزرگ', audience: 'enterprise', price: ent(150), billing: 'پرداخت ماهانه · ۱۵۰ نفر', cta: 'تماس با فروش', ctaHref: 'mailto:sales@kurubot.ir',
+    { name: 'سازمان بزرگ', audience: 'enterprise', price: ent(150), billing: 'پرداخت ماهانه · ۱۵۰ نفر', cta: 'تماس با فروش', ctaHref: 'mailto:sales@kuru-bot.ir',
       ...inc('همه‌چیز در سازمان، به‌علاوه:', 'مدیر حساب اختصاصی', 'قرارداد سطح خدمات') },
-    { name: 'اختصاصی', audience: 'enterprise', price: null, priceNote: 'توافقی', billing: 'بیش از ۱۵۰ نفر', cta: 'تماس با فروش', ctaHref: 'mailto:sales@kurubot.ir',
+    { name: 'اختصاصی', audience: 'enterprise', price: null, priceNote: 'توافقی', billing: 'بیش از ۱۵۰ نفر', cta: 'تماس با فروش', ctaHref: 'mailto:sales@kuru-bot.ir',
       ...inc('همه‌چیز در سازمان بزرگ، به‌علاوه:', 'اجرا روی زیرساخت خودتان', 'یکپارچه‌سازی اختصاصی') },
   ]
   for (const [i, p] of plans.entries()) {

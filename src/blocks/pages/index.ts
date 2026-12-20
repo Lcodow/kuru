@@ -313,7 +313,7 @@ export const ControlRoomBlock: Block = {
   slug: 'controlRoom', labels: { singular: 'اتاق کنترل (پنجره‌ی محصول)', plural: 'اتاق کنترل' },
   fields: [
     anchor, heading, intro,
-    { name: 'url', label: 'نشانی در نوار پنجره', type: 'text', defaultValue: 'kurubot.ir' },
+    { name: 'url', label: 'نشانی در نوار پنجره', type: 'text', defaultValue: 'kuru-bot.ir' },
     {
       name: 'tabs', label: 'تب‌ها', type: 'array', minRows: 2, maxRows: 6,
       fields: [

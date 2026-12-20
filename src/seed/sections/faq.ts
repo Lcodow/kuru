@@ -25,7 +25,7 @@ const seed: SectionSeed = async ({ payload, media }) => {
     figure: await media('k1.webp', ''),
     intro: 'جوابت اینجا نبود؟',
     contactLabel: 'از تیم کورو بپرس',
-    contactHref: 'mailto:support@kurubot.ir',
+    contactHref: 'mailto:support@kuru-bot.ir',
   }
 }
 export default seed

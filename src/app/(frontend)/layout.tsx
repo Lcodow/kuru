@@ -10,11 +10,11 @@ import { LABELS } from '../../labels/defaults'
 import Consent from './components/legal/Consent'
 
 export const metadata = {
-  metadataBase: new URL('https://kurubot.ir'),
+  metadataBase: new URL('https://kuru-bot.ir'),
   title: 'کورو — تیم هوش مصنوعی‌ای که کار را تا آخر می‌برد',
   description: 'هم‌تیمی‌های هوش مصنوعی که به خاطر می‌سپارند، با ابزارها کار می‌کنند و کار را تا آخر انجام می‌دهند.',
   icons: { icon: '/brand/icon.png' },
-  openGraph: { title: 'کورو', url: 'https://kurubot.ir', siteName: 'کورو', description: 'تیم هوش مصنوعی‌ای که کار را تا آخر می‌برد.', images: ['/brand/share.png'] },
+  openGraph: { title: 'کورو', url: 'https://kuru-bot.ir', siteName: 'کورو', description: 'تیم هوش مصنوعی‌ای که کار را تا آخر می‌برد.', images: ['/brand/share.png'] },
 }
 export const viewport = {
   themeColor: [

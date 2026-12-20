@@ -34,9 +34,9 @@ export async function GET() {
     '## سؤالات پرتکرار',
     ...faqs.flatMap((f) => [`### ${f.question}`, f.answer, '']),
     '## تماس',
-    '- پشتیبانی: support@kurubot.ir',
-    '- فروش: sales@kurubot.ir',
-    '- حقوقی و حریم خصوصی: legal@kurubot.ir',
+    '- پشتیبانی: support@kuru-bot.ir',
+    '- فروش: sales@kuru-bot.ir',
+    '- حقوقی و حریم خصوصی: legal@kuru-bot.ir',
   ]
   return new Response(lines.filter((l, i, a) => !(l === '' && a[i - 1] === '')).join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
 }

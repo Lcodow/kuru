@@ -76,7 +76,7 @@ export default function MobileRun(props: SectionProps) {
           {t >= 1 && sc.reply && <p className="mrun-bot">{sc.reply}</p>}
           {t >= 2 && (
             <div className="mrun-work">
-              <div className="mrun-url"><i aria-hidden="true" /><span dir="ltr">{sc.url || 'kurubot.ir'}</span><em>{lb('assistant.live')}</em></div>
+              <div className="mrun-url"><i aria-hidden="true" /><span dir="ltr">{sc.url || 'kuru-bot.ir'}</span><em>{lb('assistant.live')}</em></div>
               <div className="mrun-prog" aria-hidden="true"><span style={{ width: `${pct}%` }} /></div>
               <ol>
                 {steps.map((s, i) => <li key={i} className={i < done ? 'is-done' : i === done && !finished ? 'is-run' : ''}><span aria-hidden="true" />{s}</li>)}

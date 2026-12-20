@@ -82,7 +82,7 @@ export async function seedPages({ payload, media, rich }: SeedCtx) {
           { title: 'کارجو', before: 'هر روز گشتن در سایت‌های آگهی و نوشتن نامه از صفر.', yourPart: 'نامه را تأیید می‌کنی؛ ارسالش با کوروست.', character: '02-engineer', tint: CHAR['02-engineer']?.color, ask: 'آگهی‌های مرتبط با رزومه‌ام را پیدا کن', results: 'فهرست آگهی‌های مناسب، هر روز صبح\nنامه‌ی همراه برای هر آگهی، منتظر تأیید تو' },
           { title: 'سفر', before: 'ده تب باز، مقایسه‌ی قیمت‌ها و برنامه‌ای که هیچ‌وقت نوشته نمی‌شد.', yourPart: 'برنامه را می‌بینی و رزرو را تأیید می‌کنی.', character: '15-explorer', tint: CHAR['15-explorer']?.color, ask: 'برای آخر هفته یک سفر دو روزه برنامه‌ریزی کن', results: 'برنامه‌ی روزبه‌روز با ساعت حرکت\nمقایسه‌ی چند اقامتگاه با قیمت و فاصله\nفهرست وسایل بر اساس هوای مقصد' },
         ] },
-        { blockType: 'controlRoom', anchor: 'features', heading: 'هر کاری را جلوی چشمت انجام می‌دهد', text: 'دستیارت کامپیوتر خودش را دارد. صفحه‌اش را زنده می‌بینی و هر وقت خواستی کنترل را دست می‌گیری.', url: 'kurubot.ir/live',
+        { blockType: 'controlRoom', anchor: 'features', heading: 'هر کاری را جلوی چشمت انجام می‌دهد', text: 'دستیارت کامپیوتر خودش را دارد. صفحه‌اش را زنده می‌بینی و هر وقت خواستی کنترل را دست می‌گیری.', url: 'kuru-bot.ir/live',
           watchLabel: 'تماشا', controlLabel: 'کنترل را می‌گیرم', controlNote: 'کنترل دست توست؛ دستیار صبر می‌کند تا برگردانی.', tabs: [
           { visual: 'computer', status: 'دارد گزارش هفته را می‌سازد', title: 'صفحه‌ی زنده', text: 'مرورگر، فایل و ترمینال؛ در فضایی جدا از حساب‌های دیگر.', lines: 'search.example\nخلاصه‌ی هفته.pdf\n$ python build_report.py' },
           { visual: 'memory', status: 'ترجیح‌هایت را مرور می‌کند', title: 'حافظه', text: 'ترجیح‌هایت ماه‌ها می‌ماند. چیز مهم را محافظت کن و اشتباه را فراموش کن.', lines: 'خلاصه‌ها کوتاه و فارسی باشند|محافظت‌شده\nجلسه‌ی هفتگی: دوشنبه|از گفت‌وگو\nآدرس قدیمی خانه|فراموش شد' },
@@ -292,9 +292,9 @@ export async function seedPages({ payload, media, rich }: SeedCtx) {
       layout: [
         hero({ eyebrow: 'تماس با ما', before: 'با ما', after: 'در تماس باش', text: 'پشتیبانی، فروش تیمی و سازمانی، پرسش‌های حقوقی یا پیشنهاد همکاری؛ پیامت مستقیم به بخش مربوط می‌رسد.' }),
         { blockType: 'contact', heading: 'پیامت را بنویس', text: 'پیامت مستقیم به بخش مربوط می‌رسد؛ اگر ترجیح می‌دهی، ایمیل هم بزن.', hours: 'شنبه تا چهارشنبه، معمولاً همان روز جواب می‌دهیم', channels: [
-          { icon: 'support', label: 'پشتیبانی', value: 'support@kurubot.ir', href: 'mailto:support@kurubot.ir', note: 'مشکل در حساب، پرداخت یا هم‌تیمی‌ها' },
-          { icon: 'sales', label: 'فروش تیمی و سازمانی', value: 'sales@kurubot.ir', href: 'mailto:sales@kurubot.ir', note: 'پیش‌فاکتور و دسترسی زودهنگام' },
-          { icon: 'legal', label: 'حریم خصوصی و حقوقی', value: 'legal@kurubot.ir', href: 'mailto:legal@kurubot.ir', note: 'قرارداد، محرمانگی و داده‌ها' },
+          { icon: 'support', label: 'پشتیبانی', value: 'support@kuru-bot.ir', href: 'mailto:support@kuru-bot.ir', note: 'مشکل در حساب، پرداخت یا هم‌تیمی‌ها' },
+          { icon: 'sales', label: 'فروش تیمی و سازمانی', value: 'sales@kuru-bot.ir', href: 'mailto:sales@kuru-bot.ir', note: 'پیش‌فاکتور و دسترسی زودهنگام' },
+          { icon: 'legal', label: 'حریم خصوصی و حقوقی', value: 'legal@kuru-bot.ir', href: 'mailto:legal@kuru-bot.ir', note: 'قرارداد، محرمانگی و داده‌ها' },
         ] },
         { blockType: 'companyFacts', heading: 'برای قرارداد و فاکتور رسمی', text: 'اگر برای سازمانت خرید می‌کنی یا قرارداد می‌بندی، این مشخصات حقوقی طرف قرارداد است.',
           cardTitle: 'مشخصات حقوقی',
@@ -306,7 +306,7 @@ export async function seedPages({ payload, media, rich }: SeedCtx) {
           ],
           points: [
             { title: 'پیش‌فاکتور سازمانی', text: 'تعداد صندلی را بگو؛ پیش‌فاکتور رسمی را ظرف یک روز کاری می‌فرستیم.' },
-            { title: 'قرارداد و محرمانگی', text: 'برای قرارداد اختصاصی یا توافق‌نامه‌ی عدم افشا به legal@kurubot.ir بنویس.' },
+            { title: 'قرارداد و محرمانگی', text: 'برای قرارداد اختصاصی یا توافق‌نامه‌ی عدم افشا به legal@kuru-bot.ir بنویس.' },
           ] },
       ],
     },

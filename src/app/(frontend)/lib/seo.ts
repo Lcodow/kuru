@@ -1,6 +1,6 @@
 import { getHome, getCms } from './data'
 
-export const SITE = 'https://kurubot.ir'
+export const SITE = 'https://kuru-bot.ir'
 
 /** Absolute URL of a site path. */
 export const url = (path = '/') => new URL(path, SITE).toString()
@@ -22,10 +22,10 @@ export async function homeJsonLd() {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Organization', '@id': url('/#org'), name: 'کورو', alternateName: 'KURU', url: SITE, logo: url('/brand/icon.png'),
-        legalName: 'شرکت راهکاران هوشمند توسعه زندگی', email: 'support@kurubot.ir',
+        legalName: 'شرکت راهکاران هوشمند توسعه زندگی', email: 'support@kuru-bot.ir',
         contactPoint: [
-          { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@kurubot.ir', availableLanguage: 'fa' },
-          { '@type': 'ContactPoint', contactType: 'sales', email: 'sales@kurubot.ir', availableLanguage: 'fa' },
+          { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@kuru-bot.ir', availableLanguage: 'fa' },
+          { '@type': 'ContactPoint', contactType: 'sales', email: 'sales@kuru-bot.ir', availableLanguage: 'fa' },
         ] },
       { '@type': 'WebSite', '@id': url('/#site'), url: SITE, name: 'کورو', inLanguage: 'fa-IR', publisher: { '@id': url('/#org') } },
       { '@type': 'SoftwareApplication', name: 'کورو', applicationCategory: 'BusinessApplication',

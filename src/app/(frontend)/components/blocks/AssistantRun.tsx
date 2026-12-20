@@ -123,7 +123,7 @@ export default function AssistantRun({ block }: SectionProps) {
         <div className={`ar-pc${hands ? ' is-hands' : ''}`}>
           <div className="ar-bar">
             <span className="ar-lights" aria-hidden="true"><i /><i /><i /></span>
-            <span className="ar-url" dir="ltr">{sc.url || 'kurubot.ir'}</span>
+            <span className="ar-url" dir="ltr">{sc.url || 'kuru-bot.ir'}</span>
             <span className="ar-live"><i aria-hidden="true" />{lb('assistant.live')}</span>
           </div>
           <div className="ar-screen">
