@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { useT } from '../lib/labels'
 import '../styles/sections/footer.css'
+import TrustBadges from './legal/TrustBadges'
 import Logo from './Logo'
 
 type Link = { label?: string | null; href?: string | null; id?: string | null }
@@ -53,6 +54,7 @@ export default function Footer({ data }: { data: FooterData }) {
             </div>
           ))}
         </nav>
+        <TrustBadges />
         <div className="ft2-bottom">
           <small>{data.copyright}</small>
           {data.language && <small>{data.language}</small>}

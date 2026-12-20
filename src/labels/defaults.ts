@@ -11,6 +11,7 @@ export const LABELS = {
       kuru: 'کورو', you: 'تو', teammate: 'هم‌تیمی', youSay: 'تو می‌گویی', youGet: 'تحویل می‌گیری',
       approve: 'تأیید', change: 'تغییر', approved: '✓ تأیید شد', waitChanges: 'منتظر تغییرات تو',
       allow: 'اجازه می‌دهم', deny: 'رد', replay: 'دوباره ببین', again: 'دوباره', later: 'بعداً', people: '{n} نفر', cardHolder: 'دارنده‌ی کارت', expiry: 'انقضا', moreApps: '+۱٬۵۸۲',
+      consentText: 'کورو برای بهتر کردن سایت، بازدیدها را با ابزار آماری خودش (بدون تبلیغات) ثبت می‌کند. اجازه می‌دهی؟', consentAccept: 'قبول می‌کنم', consentDecline: 'نه، ممنون', consentLabel: 'اجازه‌ی کوکی و آمار', trustEnamad: 'نماد اعتماد الکترونیکی', trustSenfi: 'نشان نظام صنفی',
       done: 'انجام شد', waitYou: 'منتظر تأیید تو', planned: 'در برنامه', monthly: 'ماهانه', yearly: 'سالانه',
     },
   },

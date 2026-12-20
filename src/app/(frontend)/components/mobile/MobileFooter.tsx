@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useT } from '../../lib/labels'
+import TrustBadges from '../legal/TrustBadges'
 import Logo from '../Logo'
 import { ICONS, type FooterData } from '../Footer'
 
@@ -35,6 +36,7 @@ export default function MobileFooter({ data }: { data: FooterData }) {
           </details>
         ))}
       </div>
+      <TrustBadges />
       <div className="mf-base">
         <small>{data.copyright}</small>
       </div>

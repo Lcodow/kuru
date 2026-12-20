@@ -7,12 +7,14 @@ import { getSite, src } from './lib/data'
 import { accentCss, type Accent } from './lib/accents'
 import { LabelsProvider } from './lib/labels'
 import { LABELS } from '../../labels/defaults'
+import Consent from './components/legal/Consent'
 
 export const metadata = {
   metadataBase: new URL('https://kurubot.ir'),
   title: 'کورو — تیم هوش مصنوعی‌ای که کار را تا آخر می‌برد',
   description: 'هم‌تیمی‌های هوش مصنوعی که به خاطر می‌سپارند، با ابزارها کار می‌کنند و کار را تا آخر انجام می‌دهند.',
   icons: { icon: '/brand/icon.png' },
+  other: { enamad: '61870077' },
   openGraph: { title: 'کورو', url: 'https://kurubot.ir', siteName: 'کورو', description: 'تیم هوش مصنوعی‌ای که کار را تا آخر می‌برد.', images: ['/brand/share.png'] },
 }
 export const viewport = {
@@ -45,6 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <LabelsProvider data={labels as never}>
         <a className="skip" href="#main">{(labels as { common?: { skip?: string } })?.common?.skip || LABELS.common.keys.skip}</a>
         {children}
+        <Consent />
         </LabelsProvider>
       </body>
     </html>

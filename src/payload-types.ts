@@ -3337,6 +3337,12 @@ export interface Label {
     cardHolder?: string | null;
     expiry?: string | null;
     moreApps?: string | null;
+    consentText?: string | null;
+    consentAccept?: string | null;
+    consentDecline?: string | null;
+    consentLabel?: string | null;
+    trustEnamad?: string | null;
+    trustSenfi?: string | null;
     done?: string | null;
     waitYou?: string | null;
     planned?: string | null;
@@ -3619,6 +3625,12 @@ export interface LabelsSelect<T extends boolean = true> {
         cardHolder?: T;
         expiry?: T;
         moreApps?: T;
+        consentText?: T;
+        consentAccept?: T;
+        consentDecline?: T;
+        consentLabel?: T;
+        trustEnamad?: T;
+        trustSenfi?: T;
         done?: T;
         waitYou?: T;
         planned?: T;
